@@ -1,0 +1,499 @@
+(() => {
+  "use strict";
+
+  const DATA_URL = "./data/latest.json";
+  const THEME_STORAGE_KEY = "daily-economy-theme";
+
+  const state = {
+    data: null,
+    activeId: "kospi",
+  };
+
+  // DOM 요소 캐시
+  const els = {
+    reportTitle: document.getElementById("reportTitle"),
+    sampleBadge: document.getElementById("sampleBadge"),
+    updatedAt: document.getElementById("updatedAt"),
+    sourceInfo: document.getElementById("sourceInfo"),
+    errorBanner: document.getElementById("errorBanner"),
+    kpiGrid: document.getElementById("kpiGrid"),
+    chartTabs: document.getElementById("chartTabs"),
+    chartSubtitle: document.getElementById("chartSubtitle"),
+    chartStats: document.getElementById("chartStats"),
+    chartStage: document.getElementById("chartStage"),
+    trendSvg: document.getElementById("trendSvg"),
+    chartTooltip: document.getElementById("chartTooltip"),
+    newsList: document.getElementById("newsList"),
+    scheduleList: document.getElementById("scheduleList"),
+    scheduleCount: document.getElementById("scheduleCount"),
+    refreshBtn: document.getElementById("refreshBtn"),
+    themeToggleBtn: document.getElementById("themeToggleBtn"),
+    themeToggleLabel: document.getElementById("themeToggleLabel"),
+    themeIconSun: document.getElementById("themeIconSun"),
+    themeIconMoon: document.getElementById("themeIconMoon"),
+    themeColorMeta: document.getElementById("themeColorMeta"),
+    termModalBackdrop: document.getElementById("termModalBackdrop"),
+    termPopover: document.getElementById("termPopover"),
+    termPopoverTitle: document.getElementById("termPopoverTitle"),
+    termPopoverBody: document.getElementById("termPopoverBody"),
+    termPopoverClose: document.getElementById("termPopoverClose"),
+  };
+
+  /* -------------------- 숫자·형식 유틸 -------------------- */
+  function formatNumber(val, decimals = 2) {
+    if (typeof val !== "number" || Number.isNaN(val)) return "-";
+    return val.toLocaleString("ko-KR", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    });
+  }
+
+  function directionClass(num) {
+    if (num > 0) return "is-up";
+    if (num < 0) return "is-down";
+    return "is-flat";
+  }
+
+  function directionArrow(num) {
+    if (num > 0) return "▲";
+    if (num < 0) return "▼";
+    return "―";
+  }
+
+  function signedNumber(num, decimals = 2, suffix = "") {
+    if (typeof num !== "number" || Number.isNaN(num)) return "-";
+    const sign = num > 0 ? "+" : "";
+    return `${sign}${formatNumber(num, decimals)}${suffix}`;
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  /* -------------------- 테마(라이트/다크모드) -------------------- */
+  function applyTheme(theme) {
+    const resolved = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", resolved);
+    const isDark = resolved === "dark";
+    els.themeToggleBtn.setAttribute("aria-pressed", String(isDark));
+    els.themeToggleLabel.textContent = isDark ? "라이트모드" : "다크모드";
+    els.themeIconSun.hidden = !isDark;
+    els.themeIconMoon.hidden = isDark;
+    if (els.themeColorMeta) {
+      els.themeColorMeta.setAttribute("content", isDark ? "#161b22" : "#ffffff");
+    }
+  }
+
+  function initTheme() {
+    let saved = null;
+    try {
+      saved = localStorage.getItem(THEME_STORAGE_KEY);
+    } catch (_) {
+      // 사생활 보호 모드 등에서 localStorage 접근 불가 시 무시
+    }
+    applyTheme(saved || "light");
+
+    els.themeToggleBtn.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch (_) {}
+      if (state.data) renderChart();
+    });
+  }
+
+  /* -------------------- 경제 용어 설명 팝오버 -------------------- */
+  function openTermPopover(title, description) {
+    els.termPopoverTitle.textContent = `${title} 쉽게 이해하기`;
+    els.termPopoverBody.textContent = description;
+    els.termModalBackdrop.hidden = false;
+    els.termPopover.hidden = false;
+    els.termPopoverClose.focus();
+  }
+
+  function closeTermPopover() {
+    els.termModalBackdrop.hidden = true;
+    els.termPopover.hidden = true;
+  }
+
+  function initTermPopover() {
+    els.termPopoverClose.addEventListener("click", closeTermPopover);
+    els.termModalBackdrop.addEventListener("click", closeTermPopover);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !els.termPopover.hidden) {
+        closeTermPopover();
+      }
+    });
+  }
+
+  /* -------------------- KPI 카드 렌더링 -------------------- */
+  function renderKpis() {
+    const indicators = state.data?.indicators || [];
+    els.kpiGrid.innerHTML = "";
+
+    indicators.forEach((item) => {
+      const dir = directionClass(item.change);
+      const arrow = directionArrow(item.change);
+      const isActive = item.id === state.activeId;
+
+      const card = document.createElement("article");
+      card.className = `kpi-card ${dir}${isActive ? " is-active" : ""}`;
+      card.setAttribute("role", "listitem");
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("aria-label", `${item.name} ${formatNumber(item.value, item.decimals)}${item.unit || ""}, 전일 대비 ${signedNumber(item.change_pct, 2, "%")}`);
+
+      card.innerHTML = `
+        <div class="kpi-top">
+          <div class="kpi-name-wrap">
+            <h3 class="kpi-name">${escapeHtml(item.name)}</h3>
+            <p class="kpi-sub">${escapeHtml(item.subtitle || "")}</p>
+          </div>
+          <button type="button" class="help-btn" aria-label="${escapeHtml(item.name)} 용어 설명 보기" title="쉬운 설명 보기">?</button>
+        </div>
+        <div class="kpi-value">
+          ${formatNumber(item.value, item.decimals)}<span class="kpi-unit">${escapeHtml(item.unit || "")}</span>
+        </div>
+        <div class="kpi-change-row">
+          <span class="delta-pill">${arrow} ${signedNumber(item.change_pct, 2, "%")}</span>
+          <span class="delta-abs">${signedNumber(item.change, item.decimals, item.delta_suffix || "")}</span>
+        </div>
+      `;
+
+      // 카드 클릭 -> 차트 전환
+      card.addEventListener("click", (e) => {
+        if (e.target.closest(".help-btn")) return;
+        selectIndicator(item.id);
+      });
+
+      card.addEventListener("keydown", (e) => {
+        if ((e.key === "Enter" || e.key === " ") && !e.target.closest(".help-btn")) {
+          e.preventDefault();
+          selectIndicator(item.id);
+        }
+      });
+
+      // ? 버튼 클릭 -> 용어 설명 팝오버
+      const helpBtn = card.querySelector(".help-btn");
+      helpBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openTermPopover(item.name, item.tooltip || "주요 경제 지표입니다.");
+      });
+
+      els.kpiGrid.appendChild(card);
+    });
+  }
+
+  /* -------------------- 차트 탭 & SVG 추세 차트 -------------------- */
+  function renderChartTabs() {
+    const indicators = state.data?.indicators || [];
+    els.chartTabs.innerHTML = "";
+
+    indicators.forEach((item) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chart-tab";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(item.id === state.activeId));
+      btn.textContent = item.name;
+      btn.addEventListener("click", () => selectIndicator(item.id));
+      els.chartTabs.appendChild(btn);
+    });
+  }
+
+  function renderChart() {
+    const indicators = state.data?.indicators || [];
+    const active = indicators.find((i) => i.id === state.activeId) || indicators[0];
+    if (!active) return;
+
+    const history = Array.isArray(active.history) ? active.history : [];
+    const decimals = active.decimals ?? 2;
+    const unit = active.unit || "";
+
+    els.chartSubtitle.textContent = `${active.name} (${active.subtitle || active.symbol || ""}) · 최근 ${history.length}거래일 추세`;
+
+    if (history.length < 2) {
+      els.chartStats.innerHTML = "";
+      els.trendSvg.innerHTML = `<text x="360" y="130" text-anchor="middle" fill="var(--text-muted)" font-size="14">표시할 추세 데이터가 충분하지 않습니다.</text>`;
+      return;
+    }
+
+    const values = history.map((d) => d.value);
+    const firstVal = values[0];
+    const lastVal = values[values.length - 1];
+    const minVal = Math.min(...values);
+    const maxVal = Math.max(...values);
+    const periodDiff = lastVal - firstVal;
+    const periodPct = firstVal !== 0 ? (periodDiff / firstVal) * 100 : 0;
+    const dir = directionClass(periodDiff);
+
+    // 기간 요약 칩
+    els.chartStats.innerHTML = `
+      <span class="stat-chip">최근값 <strong>${formatNumber(lastVal, decimals)}${escapeHtml(unit)}</strong></span>
+      <span class="stat-chip">기간 최고 <strong>${formatNumber(maxVal, decimals)}${escapeHtml(unit)}</strong></span>
+      <span class="stat-chip">기간 최저 <strong>${formatNumber(minVal, decimals)}${escapeHtml(unit)}</strong></span>
+      <span class="stat-chip ${dir}">기간 변동 <strong>${directionArrow(periodDiff)} ${signedNumber(periodPct, 2, "%")}</strong></span>
+    `;
+
+    // SVG 좌표 계산
+    const W = 720;
+    const H = 260;
+    const pad = { top: 20, right: 20, bottom: 32, left: 64 };
+    const plotW = W - pad.left - pad.right;
+    const plotH = H - pad.top - pad.bottom;
+
+    const range = maxVal - minVal || 1;
+    const yMin = minVal - range * 0.12;
+    const yMax = maxVal + range * 0.12;
+
+    const xAt = (idx) => pad.left + (idx / (history.length - 1)) * plotW;
+    const yAt = (val) => pad.top + ((yMax - val) / (yMax - yMin)) * plotH;
+
+    const points = history.map((pt, i) => ({
+      x: xAt(i),
+      y: yAt(pt.value),
+      date: pt.date,
+      value: pt.value,
+    }));
+
+    const linePath = points
+      .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(2)} ${p.y.toFixed(2)}`)
+      .join(" ");
+
+    const areaPath =
+      `${linePath} L ${points[points.length - 1].x.toFixed(2)} ${(pad.top + plotH).toFixed(2)} ` +
+      `L ${points[0].x.toFixed(2)} ${(pad.top + plotH).toFixed(2)} Z`;
+
+    const strokeColor =
+      periodDiff > 0 ? "var(--up)" : periodDiff < 0 ? "var(--down)" : "var(--flat)";
+
+    // Y축 눈금 (4개)
+    const yTicks = [0, 0.33, 0.67, 1].map((t) => {
+      const val = yMax - t * (yMax - yMin);
+      const y = pad.top + t * plotH;
+      return `
+        <line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" stroke="var(--chart-grid)" stroke-dasharray="4 4" stroke-width="1" />
+        <text x="${pad.left - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--chart-axis)" font-size="11.5" font-weight="500">${formatNumber(val, decimals)}</text>
+      `;
+    }).join("");
+
+    // X축 날짜 라벨 (최대 5개)
+    const step = Math.max(1, Math.floor((history.length - 1) / 4));
+    const xLabelIndices = new Set([0, history.length - 1]);
+    for (let i = step; i < history.length - 1; i += step) {
+      xLabelIndices.add(i);
+    }
+    const xLabels = Array.from(xLabelIndices)
+      .sort((a, b) => a - b)
+      .map((idx) => {
+        const p = points[idx];
+        return `<text x="${p.x.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="var(--chart-axis)" font-size="11.5" font-weight="500">${escapeHtml(p.date)}</text>`;
+      })
+      .join("");
+
+    const lastPt = points[points.length - 1];
+
+    els.trendSvg.setAttribute(
+      "aria-label",
+      `${active.name} 최근 ${history.length}거래일 추세 차트, 최근값 ${formatNumber(lastVal, decimals)}${unit}`
+    );
+
+    els.trendSvg.innerHTML = `
+      <defs>
+        <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.01" />
+        </linearGradient>
+      </defs>
+      ${yTicks}
+      ${xLabels}
+      <path d="${areaPath}" fill="url(#areaGrad)" />
+      <path d="${linePath}" fill="none" stroke="${strokeColor}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+      <line id="hoverGuide" x1="0" y1="${pad.top}" x2="0" y2="${pad.top + plotH}" stroke="${strokeColor}" stroke-width="1.2" stroke-dasharray="3 3" opacity="0" />
+      <circle id="hoverDot" cx="${lastPt.x.toFixed(2)}" cy="${lastPt.y.toFixed(2)}" r="5" fill="${strokeColor}" stroke="var(--bg-card)" stroke-width="2.5" />
+    `;
+
+    // 인터랙티브 호버/터치 툴팁
+    const hoverGuide = els.trendSvg.querySelector("#hoverGuide");
+    const hoverDot = els.trendSvg.querySelector("#hoverDot");
+
+    const showPointAtClientX = (clientX) => {
+      const rect = els.chartStage.getBoundingClientRect();
+      const relX = Math.max(0, Math.min(rect.width, clientX - rect.left));
+      const svgX = (relX / rect.width) * W;
+
+      let closest = points[0];
+      let minDist = Infinity;
+      for (const p of points) {
+        const d = Math.abs(p.x - svgX);
+        if (d < minDist) {
+          minDist = d;
+          closest = p;
+        }
+      }
+
+      hoverGuide.setAttribute("x1", closest.x.toFixed(2));
+      hoverGuide.setAttribute("x2", closest.x.toFixed(2));
+      hoverGuide.setAttribute("opacity", "0.85");
+      hoverDot.setAttribute("cx", closest.x.toFixed(2));
+      hoverDot.setAttribute("cy", closest.y.toFixed(2));
+
+      const leftPct = (closest.x / W) * 100;
+      const clampedPct = Math.max(14, Math.min(86, leftPct));
+      els.chartTooltip.style.left = `${clampedPct}%`;
+      els.chartTooltip.innerHTML = `${escapeHtml(closest.date)} · <strong>${formatNumber(closest.value, decimals)}${escapeHtml(unit)}</strong>`;
+      els.chartTooltip.hidden = false;
+    };
+
+    const hideHover = () => {
+      hoverGuide.setAttribute("opacity", "0");
+      hoverDot.setAttribute("cx", lastPt.x.toFixed(2));
+      hoverDot.setAttribute("cy", lastPt.y.toFixed(2));
+      els.chartTooltip.hidden = true;
+    };
+
+    els.chartStage.onmousemove = (e) => showPointAtClientX(e.clientX);
+    els.chartStage.onmouseleave = hideHover;
+    els.chartStage.ontouchstart = (e) => {
+      if (e.touches[0]) showPointAtClientX(e.touches[0].clientX);
+    };
+    els.chartStage.ontouchmove = (e) => {
+      if (e.touches[0]) showPointAtClientX(e.touches[0].clientX);
+    };
+    els.chartStage.ontouchend = hideHover;
+  }
+
+  function selectIndicator(id) {
+    state.activeId = id;
+    renderKpis();
+    renderChartTabs();
+    renderChart();
+  }
+
+  /* -------------------- 핵심 뉴스 3줄 요약 -------------------- */
+  function renderNews() {
+    const items = (state.data?.news || []).slice(0, 3);
+    els.newsList.innerHTML = "";
+
+    if (!items.length) {
+      els.newsList.innerHTML = `<li class="news-item"><div class="news-body"><p class="news-summary">표시할 뉴스가 없습니다.</p></div></li>`;
+      return;
+    }
+
+    items.forEach((item, idx) => {
+      const li = document.createElement("li");
+      li.className = "news-item";
+      const safeUrl = typeof item.url === "string" && /^https?:\/\//i.test(item.url) ? item.url : "";
+      const titleHtml = safeUrl
+        ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>`
+        : escapeHtml(item.title);
+
+      li.innerHTML = `
+        <span class="news-num" aria-hidden="true">${idx + 1}</span>
+        <div class="news-body">
+          <div class="news-meta">
+            <span class="news-cat">${escapeHtml(item.category || "주요뉴스")}</span>
+            <span class="news-source">${escapeHtml(item.source || "")}</span>
+          </div>
+          <h3 class="news-title">${titleHtml}</h3>
+          <p class="news-summary">${escapeHtml(item.summary || "")}</p>
+        </div>
+      `;
+      els.newsList.appendChild(li);
+    });
+  }
+
+  /* -------------------- 오늘의 주요 경제 일정 -------------------- */
+  function renderSchedule() {
+    const items = state.data?.schedule || [];
+    els.scheduleCount.textContent = `${items.length}건`;
+    els.scheduleList.innerHTML = "";
+
+    if (!items.length) {
+      els.scheduleList.innerHTML = `<li class="schedule-item"><span class="schedule-time">--:--</span><div><p class="schedule-title">예정된 주요 일정이 없습니다.</p></div></li>`;
+      return;
+    }
+
+    items.forEach((item) => {
+      const li = document.createElement("li");
+      li.className = "schedule-item";
+      const flag = item.country === "US" ? "🇺🇸" : item.country === "KR" ? "🇰🇷" : "🌐";
+      const impClass = item.importance === "중요" ? "imp-high" : "imp-mid";
+
+      li.innerHTML = `
+        <div class="schedule-time">${escapeHtml(item.time || "종일")}</div>
+        <div>
+          <div class="schedule-top">
+            <span class="country-pill">${flag} ${escapeHtml(item.country_label || item.country || "글로벌")}</span>
+            <span class="imp-pill ${impClass}">${escapeHtml(item.importance || "보통")}</span>
+          </div>
+          <p class="schedule-title">${escapeHtml(item.title)}</p>
+          ${item.note ? `<p class="schedule-note">${escapeHtml(item.note)}</p>` : ""}
+        </div>
+      `;
+      els.scheduleList.appendChild(li);
+    });
+  }
+
+  /* -------------------- 전체 렌더링 & 데이터 로드 -------------------- */
+  function renderAll() {
+    const meta = state.data?.meta || {};
+    els.reportTitle.textContent = meta.title || "일간 경제리포트";
+    els.updatedAt.textContent = meta.updated_label || meta.updated_at || "업데이트 정보 없음";
+    els.sampleBadge.hidden = !meta.is_sample;
+    els.sourceInfo.textContent = `데이터 출처: ${meta.source || "공개 시장 데이터"}`;
+
+    const indicators = state.data?.indicators || [];
+    if (indicators.length && !indicators.some((i) => i.id === state.activeId)) {
+      state.activeId = indicators[0].id;
+    }
+
+    renderKpis();
+    renderChartTabs();
+    renderChart();
+    renderNews();
+    renderSchedule();
+  }
+
+  async function loadData(isManual = false) {
+    els.errorBanner.hidden = true;
+    if (isManual) els.refreshBtn.classList.add("is-spinning");
+
+    try {
+      const res = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      state.data = json;
+      renderAll();
+    } catch (err) {
+      els.errorBanner.textContent =
+        "데이터(data/latest.json)를 불러오지 못했습니다. 파일을 직접 열지 말고 로컬 서버나 GitHub Pages 주소로 접속해 주세요.";
+      els.errorBanner.hidden = false;
+      console.error("Failed to load dashboard data:", err);
+    } finally {
+      if (isManual) {
+        setTimeout(() => els.refreshBtn.classList.remove("is-spinning"), 400);
+      }
+    }
+  }
+
+  /* -------------------- 초기화 -------------------- */
+  function init() {
+    initTheme();
+    initTermPopover();
+    els.refreshBtn.addEventListener("click", () => loadData(true));
+    loadData(false);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

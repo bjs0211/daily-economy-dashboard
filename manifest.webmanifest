@@ -1,0 +1,19 @@
+{
+  "name": "일간 경제리포트 대시보드",
+  "short_name": "경제리포트",
+  "description": "코스피·나스닥·원/달러·미국 10년 금리와 핵심 뉴스, 경제 일정을 한눈에 보는 일간 경제리포트",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#ffffff",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

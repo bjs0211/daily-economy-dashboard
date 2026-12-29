@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="코스피·나스닥·원/달러·미국 10년 금리와 핵심 뉴스 3줄 요약, 오늘의 경제 일정을 한눈에 보는 일간 경제리포트 대시보드" />
+  <meta name="theme-color" content="#ffffff" id="themeColorMeta" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="경제리포트" />
+  <title>일간 경제리포트 대시보드</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon.svg" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- 상단 헤더 -->
+    <header class="topbar" role="banner">
+      <div class="topbar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <img src="./assets/icon.svg" alt="" width="34" height="34" />
+        </div>
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <h1 id="reportTitle">일간 경제리포트</h1>
+            <span id="sampleBadge" class="badge-sample" hidden>샘플</span>
+          </div>
+          <p id="updatedAt" class="updated-at">데이터를 불러오는 중...</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="refreshBtn" class="icon-btn" aria-label="최신 데이터 새로고침" title="데이터 새로고침">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+          <span class="btn-label">새로고침</span>
+        </button>
+
+        <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="다크모드 전환" aria-pressed="false" title="화면 테마 전환">
+          <svg id="themeIconSun" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="themeIconMoon" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <span id="themeToggleLabel" class="btn-label">다크모드</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 에러 배너 -->
+    <div id="errorBanner" class="error-banner" role="alert" hidden></div>
+
+    <main class="main-content" id="mainContent">
+      <!-- 1. 4대 핵심 지표 카드 (PC 4열, 모바일 2x2) -->
+      <section class="section" aria-labelledby="kpiSectionTitle">
+        <div class="section-head">
+          <h2 id="kpiSectionTitle" class="section-title">주요 시장 지표</h2>
+          <p class="section-hint">카드를 누르면 아래 추세 차트가 전환돼요 · <strong>?</strong>를 누르면 쉬운 설명이 나와요</p>
+        </div>
+        <div id="kpiGrid" class="kpi-grid" role="list"></div>
+      </section>
+
+      <!-- 2. 탭 전환형 추세 차트 -->
+      <section class="card chart-card" aria-labelledby="chartSectionTitle">
+        <div class="chart-header">
+          <div class="chart-title-block">
+            <h2 id="chartSectionTitle" class="card-title">최근 추세 차트</h2>
+            <p id="chartSubtitle" class="card-subtitle">최근 거래일 흐름</p>
+          </div>
+          <div id="chartTabs" class="chart-tabs" role="tablist" aria-label="추세 차트 지표 선택"></div>
+        </div>
+
+        <div class="chart-stats" id="chartStats" aria-live="polite"></div>
+
+        <div class="chart-stage" id="chartStage">
+          <svg id="trendSvg" class="trend-svg" viewBox="0 0 720 260" preserveAspectRatio="none" role="img" aria-label="선택한 경제 지표 추세 차트"></svg>
+          <div id="chartTooltip" class="chart-tooltip" hidden></div>
+        </div>
+      </section>
+
+      <!-- 3. 하단 2단: 핵심 뉴스 3줄 요약 + 오늘의 주요 경제 일정 -->
+      <div class="bottom-grid">
+        <section class="card" aria-labelledby="newsSectionTitle">
+          <div class="card-head">
+            <div>
+              <h2 id="newsSectionTitle" class="card-title">핵심 뉴스 3줄 요약</h2>
+              <p class="card-subtitle">오늘 시장을 움직인 핵심 이슈</p>
+            </div>
+            <span class="pill-count">TOP 3</span>
+          </div>
+          <ol id="newsList" class="news-list"></ol>
+        </section>
+
+        <section class="card" aria-labelledby="scheduleSectionTitle">
+          <div class="card-head">
+            <div>
+              <h2 id="scheduleSectionTitle" class="card-title">오늘의 주요 경제 일정</h2>
+              <p class="card-subtitle">한국시간(KST) 기준 주요 발표·이벤트</p>
+            </div>
+            <span id="scheduleCount" class="pill-count">0건</span>
+          </div>
+          <ul id="scheduleList" class="schedule-list"></ul>
+        </section>
+      </div>
+    </main>
+
+    <!-- 하단 푸터 -->
+    <footer class="footer">
+      <p id="sourceInfo">데이터 출처: 공개 시장 데이터</p>
+      <p class="disclaimer">본 대시보드는 정보 제공 목적이며 투자 권유가 아닙니다. 상승은 빨강(▲), 하락은 파랑(▼)으로 표시됩니다.</p>
+    </footer>
+  </div>
+
+  <!-- 용어 설명 팝오버 (PC·모바일 공용) -->
+  <div id="termModalBackdrop" class="term-popover-backdrop" hidden></div>
+  <div id="termPopover" class="term-popover" role="dialog" aria-modal="false" aria-labelledby="termPopoverTitle" hidden>
+    <div class="term-popover-head">
+      <h3 id="termPopoverTitle">경제 용어 설명</h3>
+      <button type="button" id="termPopoverClose" class="term-close-btn" aria-label="설명 닫기">✕</button>
+    </div>
+    <p id="termPopoverBody" class="term-popover-body"></p>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
