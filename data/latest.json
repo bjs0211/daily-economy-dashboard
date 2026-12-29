@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "일간 경제리포트",
-    "updated_at": "2026-12-29T07:00:00+09:00",
-    "updated_label": "2026년 12월 29일 (화) 오전 7:00 기준",
-    "source": "샘플 데이터 (자동 갱신 전 기본값)",
-    "is_sample": true
+    "updated_at": "2026-12-29T22:30:08+09:00",
+    "updated_label": "2026년 12월 29일 (화) 오후 10:30 기준",
+    "source": "Yahoo Finance 공개 시세 · Google News 경제 RSS",
+    "is_sample": false
   },
   "indicators": [
     {
@@ -12,27 +12,74 @@
       "name": "코스피",
       "subtitle": "KOSPI · 한국 대표 지수",
       "symbol": "^KS11",
-      "value": 2542.36,
-      "change": 21.18,
-      "change_pct": 0.84,
       "unit": "",
       "decimals": 2,
       "delta_suffix": "",
       "tooltip": "한국 유가증권시장(코스피)에 상장된 대표 기업들의 주가 흐름을 종합한 지수예요. 국내 증시 전반의 분위기를 한눈에 볼 수 있어요.",
+      "value": 5238.44,
+      "change": 99.35,
+      "change_pct": 1.93,
       "history": [
-        { "date": "12-10", "value": 2458.12 },
-        { "date": "12-11", "value": 2472.45 },
-        { "date": "12-12", "value": 2465.80 },
-        { "date": "12-15", "value": 2484.30 },
-        { "date": "12-16", "value": 2491.05 },
-        { "date": "12-17", "value": 2478.64 },
-        { "date": "12-18", "value": 2496.22 },
-        { "date": "12-19", "value": 2504.90 },
-        { "date": "12-22", "value": 2512.15 },
-        { "date": "12-23", "value": 2508.40 },
-        { "date": "12-24", "value": 2518.77 },
-        { "date": "12-26", "value": 2521.18 },
-        { "date": "12-29", "value": 2542.36 }
+        {
+          "date": "12-08",
+          "value": 5328.41
+        },
+        {
+          "date": "12-09",
+          "value": 5260.88
+        },
+        {
+          "date": "12-10",
+          "value": 5351.09
+        },
+        {
+          "date": "12-11",
+          "value": 5064.32
+        },
+        {
+          "date": "12-14",
+          "value": 5131.24
+        },
+        {
+          "date": "12-15",
+          "value": 5010.04
+        },
+        {
+          "date": "12-16",
+          "value": 5039.69
+        },
+        {
+          "date": "12-17",
+          "value": 5153.66
+        },
+        {
+          "date": "12-18",
+          "value": 5150.48
+        },
+        {
+          "date": "12-21",
+          "value": 5290.34
+        },
+        {
+          "date": "12-22",
+          "value": 5173.41
+        },
+        {
+          "date": "12-23",
+          "value": 5223.44
+        },
+        {
+          "date": "12-24",
+          "value": 5246.43
+        },
+        {
+          "date": "12-28",
+          "value": 5139.09
+        },
+        {
+          "date": "12-29",
+          "value": 5238.44
+        }
       ]
     },
     {
@@ -40,27 +87,74 @@
       "name": "나스닥",
       "subtitle": "NASDAQ · 미국 기술주",
       "symbol": "^IXIC",
-      "value": 19482.15,
-      "change": -82.20,
-      "change_pct": -0.42,
       "unit": "",
       "decimals": 2,
       "delta_suffix": "",
       "tooltip": "애플·엔비디아·마이크로소프트 등 미국 주요 기술·성장 기업들이 모여 있는 주가지수예요. 국내 반도체·IT 주가에도 큰 영향을 줘요.",
+      "value": 25090.63,
+      "change": -96.52,
+      "change_pct": -0.38,
       "history": [
-        { "date": "12-10", "value": 19210.40 },
-        { "date": "12-11", "value": 19345.10 },
-        { "date": "12-12", "value": 19298.75 },
-        { "date": "12-15", "value": 19412.60 },
-        { "date": "12-16", "value": 19520.33 },
-        { "date": "12-17", "value": 19465.80 },
-        { "date": "12-18", "value": 19588.45 },
-        { "date": "12-19", "value": 19612.90 },
-        { "date": "12-22", "value": 19590.12 },
-        { "date": "12-23", "value": 19540.66 },
-        { "date": "12-24", "value": 19605.20 },
-        { "date": "12-26", "value": 19564.35 },
-        { "date": "12-29", "value": 19482.15 }
+        {
+          "date": "12-07",
+          "value": 23826.04
+        },
+        {
+          "date": "12-08",
+          "value": 24026.11
+        },
+        {
+          "date": "12-09",
+          "value": 24063.38
+        },
+        {
+          "date": "12-10",
+          "value": 23334.34
+        },
+        {
+          "date": "12-11",
+          "value": 23587.96
+        },
+        {
+          "date": "12-14",
+          "value": 23308.75
+        },
+        {
+          "date": "12-15",
+          "value": 23106.43
+        },
+        {
+          "date": "12-16",
+          "value": 23448.5
+        },
+        {
+          "date": "12-17",
+          "value": 24420.18
+        },
+        {
+          "date": "12-18",
+          "value": 24888.18
+        },
+        {
+          "date": "12-21",
+          "value": 25017.28
+        },
+        {
+          "date": "12-22",
+          "value": 24745.98
+        },
+        {
+          "date": "12-23",
+          "value": 25028.96
+        },
+        {
+          "date": "12-24",
+          "value": 25187.15
+        },
+        {
+          "date": "12-28",
+          "value": 25090.63
+        }
       ]
     },
     {
@@ -68,27 +162,74 @@
       "name": "원/달러",
       "subtitle": "USD/KRW · 환율",
       "symbol": "KRW=X",
-      "value": 1432.50,
-      "change": 4.00,
-      "change_pct": 0.28,
       "unit": "원",
       "decimals": 2,
       "delta_suffix": "원",
       "tooltip": "미국 1달러를 바꾸는 데 필요한 원화 금액이에요. 숫자가 오르면 원화 가치가 낮아진 것(환율 상승)으로, 해외여행·수입 물가에는 부담이 커져요.",
+      "value": 1331.31,
+      "change": -1.94,
+      "change_pct": -0.15,
       "history": [
-        { "date": "12-10", "value": 1418.20 },
-        { "date": "12-11", "value": 1421.50 },
-        { "date": "12-12", "value": 1424.10 },
-        { "date": "12-15", "value": 1420.80 },
-        { "date": "12-16", "value": 1426.40 },
-        { "date": "12-17", "value": 1429.00 },
-        { "date": "12-18", "value": 1425.30 },
-        { "date": "12-19", "value": 1427.90 },
-        { "date": "12-22", "value": 1430.10 },
-        { "date": "12-23", "value": 1426.80 },
-        { "date": "12-24", "value": 1429.40 },
-        { "date": "12-26", "value": 1428.50 },
-        { "date": "12-29", "value": 1432.50 }
+        {
+          "date": "12-08",
+          "value": 1311.71
+        },
+        {
+          "date": "12-09",
+          "value": 1317.26
+        },
+        {
+          "date": "12-10",
+          "value": 1317.1
+        },
+        {
+          "date": "12-11",
+          "value": 1325.91
+        },
+        {
+          "date": "12-14",
+          "value": 1323.32
+        },
+        {
+          "date": "12-15",
+          "value": 1323.24
+        },
+        {
+          "date": "12-16",
+          "value": 1340.89
+        },
+        {
+          "date": "12-17",
+          "value": 1353.2
+        },
+        {
+          "date": "12-18",
+          "value": 1338.8
+        },
+        {
+          "date": "12-21",
+          "value": 1342.4
+        },
+        {
+          "date": "12-22",
+          "value": 1331.51
+        },
+        {
+          "date": "12-23",
+          "value": 1336.33
+        },
+        {
+          "date": "12-24",
+          "value": 1336.25
+        },
+        {
+          "date": "12-28",
+          "value": 1333.25
+        },
+        {
+          "date": "12-29",
+          "value": 1331.31
+        }
       ]
     },
     {
@@ -96,85 +237,132 @@
       "name": "미국 10년 금리",
       "subtitle": "US 10Y · 미 국채 수익률",
       "symbol": "^TNX",
-      "value": 4.48,
-      "change": -0.04,
-      "change_pct": -0.88,
       "unit": "%",
       "decimals": 2,
       "delta_suffix": "%p",
       "tooltip": "전 세계 대출 금리와 자산 가격의 기준이 되는 대표적인 시장 금리예요. 이 금리가 빠르게 오르면 주식·부동산 시장에는 부담이 커지는 경향이 있어요.",
+      "value": 5.04,
+      "change": 0.01,
+      "change_pct": 0.2,
       "history": [
-        { "date": "12-10", "value": 4.38 },
-        { "date": "12-11", "value": 4.41 },
-        { "date": "12-12", "value": 4.44 },
-        { "date": "12-15", "value": 4.46 },
-        { "date": "12-16", "value": 4.49 },
-        { "date": "12-17", "value": 4.53 },
-        { "date": "12-18", "value": 4.55 },
-        { "date": "12-19", "value": 4.52 },
-        { "date": "12-22", "value": 4.56 },
-        { "date": "12-23", "value": 4.54 },
-        { "date": "12-24", "value": 4.51 },
-        { "date": "12-26", "value": 4.52 },
-        { "date": "12-29", "value": 4.48 }
+        {
+          "date": "12-07",
+          "value": 5.0
+        },
+        {
+          "date": "12-08",
+          "value": 5.0
+        },
+        {
+          "date": "12-09",
+          "value": 4.94
+        },
+        {
+          "date": "12-10",
+          "value": 4.93
+        },
+        {
+          "date": "12-11",
+          "value": 4.88
+        },
+        {
+          "date": "12-14",
+          "value": 4.86
+        },
+        {
+          "date": "12-15",
+          "value": 4.84
+        },
+        {
+          "date": "12-16",
+          "value": 4.89
+        },
+        {
+          "date": "12-17",
+          "value": 4.97
+        },
+        {
+          "date": "12-18",
+          "value": 4.98
+        },
+        {
+          "date": "12-21",
+          "value": 5.01
+        },
+        {
+          "date": "12-22",
+          "value": 5.01
+        },
+        {
+          "date": "12-23",
+          "value": 5.03
+        },
+        {
+          "date": "12-25",
+          "value": 5.03
+        },
+        {
+          "date": "12-28",
+          "value": 5.04
+        }
       ]
     }
   ],
   "news": [
     {
-      "category": "국내증시",
-      "title": "외국인 반도체 순매수 유입에 코스피 2,540선 안착",
-      "summary": "연말 배당 수요와 대형 반도체주 저가 매수세가 맞물리며 국내 증시가 강보합 흐름을 보였습니다.",
-      "source": "샘플 리포트",
-      "url": "https://finance.naver.com/"
+      "category": "경제일반",
+      "title": "국민성장펀드, 첨단전략산업에 34.7조 원 공급…연간 목표 초과",
+      "summary": "대한민국 정책브리핑 보도 주요 경제 이슈입니다. 제목을 눌러 원문 기사를 확인해 보세요.",
+      "source": "대한민국 정책브리핑",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE82cmJXbHR4ZmVocEtOUUIwY2lvWjhtNzh4LU1fR3NicjZGRjgwM0cxSEJyZlU5aU9pOEt1bmVzd2Zub0txLTI1Z2hKRUo4QzlfS3hHRnB2el9OVUVDck94VjZUX0x6UUk3YjBXMA?oc=5"
     },
     {
-      "category": "미국증시",
-      "title": "나스닥, 연말 차익실현 매물에 소폭 숨 고르기",
-      "summary": "최근 강세를 보였던 AI·빅테크 종목 중심으로 단기 차익 매물이 나오며 나스닥이 소폭 하락 마감했습니다.",
-      "source": "샘플 리포트",
-      "url": "https://finance.yahoo.com/"
+      "category": "경제일반",
+      "title": "VR 고글 지고 AI 안경 뜬다… 시장 재편에 韓 XR 기업 줄줄이 적자",
+      "summary": "Chosunbiz 보도 주요 경제 이슈입니다. 제목을 눌러 원문 기사를 확인해 보세요.",
+      "source": "Chosunbiz",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQX3JVdFlzVFNBVlpqaHN3RG9mZ0ZpMEo4blZkWXFUUzRNalFFcUxnQkUycFE0dVRDOVVZRkUxMXhRaUNaV3B1Vlk0ZTFnckx4NGs3MTUycHRwVkhmaF8zajB5QVpOVTk0dF9tbG02TWkyc3pPaEJVLWxjTmU2cElZS1FB0gGWAUFVX3lxTE1uUzZ5NDc3aHB2Y2pPNFNEd3JDSlIzMWZiRVloYTlhb0dtb01ZeG1ucGtHc3I1SHdNOG16Rlp3bGd2VkJEZDFmT3Y0MEVxMS02OVlsejlSQnRPVUNZV0R5M242cGFDWWhjZkpOb3NyUmFyOENFamF5Tmh0MV9HZkZoZFdadHJXY3NXRmlOLUdtVFkxLTVPdw?oc=5"
     },
     {
-      "category": "환율·금리",
-      "title": "미 10년물 국채 금리 4.4%대 진정… 원/달러는 1,430원대 횡보",
-      "summary": "미국 물가 둔화 기대가 이어지며 국채 금리는 소폭 내려왔지만, 달러 강세 영향으로 환율은 높은 수준을 유지했습니다.",
-      "source": "샘플 리포트",
-      "url": "https://www.bok.or.kr/"
+      "category": "경제일반",
+      "title": "오뚜기도 해킹 피해…고객 개인정보 1,621건 유출",
+      "summary": "연합뉴스TV 보도 주요 경제 이슈입니다. 제목을 눌러 원문 기사를 확인해 보세요.",
+      "source": "연합뉴스TV",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1IOF9JdzJadmNrcko3Uk1uTHJHVHF3cUFPaUxDN25ZSjlUa3ZsNW1vd3FZMTB3OEhJX1NpTjhmakpLZkpiQUdMcWdUNDQ0SW83SVhFa3cyRUotbGh1UzU5MlU5RHVlREk?oc=5"
     }
   ],
   "schedule": [
     {
-      "time": "08:00",
-      "country": "KR",
-      "country_label": "한국",
-      "title": "한국은행 소비자동향조사(CSI) 발표",
-      "importance": "보통",
-      "note": "가계 체감 경기와 기대인플레이션 확인"
-    },
-    {
       "time": "09:00",
       "country": "KR",
       "country_label": "한국",
-      "title": "국내 증시 개장 및 배당락 영향 점검",
+      "title": "국내 증시(코스피·코스닥) 정규장 개장",
       "importance": "중요",
-      "note": "연말 수급 변화와 대형주 시초가 주목"
+      "note": "간밤 미국 증시·환율 흐름 반영 여부 주목"
+    },
+    {
+      "time": "15:30",
+      "country": "KR",
+      "country_label": "한국",
+      "title": "국내 증시 마감 및 외국인 수급 집계",
+      "importance": "보통",
+      "note": "외국인·기관 순매수 방향 확인"
     },
     {
       "time": "22:30",
       "country": "US",
       "country_label": "미국",
-      "title": "미국 주간 신규 실업수당 청구건수",
+      "title": "미국 주요 경제지표 발표 시간대",
       "importance": "중요",
-      "note": "고용 둔화 여부에 따라 미 국채 금리 변동"
+      "note": "물가·고용 지표 발표 시 미 국채 금리 및 달러 변동"
     },
     {
-      "time": "23:45",
+      "time": "23:30",
       "country": "US",
       "country_label": "미국",
-      "title": "미국 시카고 PMI 제조업 지수",
-      "importance": "보통",
-      "note": "50 이상이면 경기 확장, 미만이면 위축 신호"
+      "title": "미국 증시(나스닥·S&P500) 정규장 개장",
+      "importance": "중요",
+      "note": "서머타임 적용 기간에는 오후 10:30 개장"
     }
   ]
 }
