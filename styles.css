@@ -643,6 +643,134 @@ body {
   color: var(--flat);
 }
 
+/* ---------- 52주 최저–최고 게이지 섹션 (PC 5열×2행 / 모바일 2열) ---------- */
+.gauge-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gauge-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 15px;
+  padding: 13px 14px 12px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.gauge-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.gauge-name {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gauge-pct {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.gauge-pct.zone-high {
+  background: var(--up-soft);
+  color: var(--up);
+}
+
+.gauge-pct.zone-mid {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.gauge-pct.zone-low {
+  background: var(--down-soft);
+  color: var(--down);
+}
+
+.gauge-current {
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.gauge-unit {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+
+.gauge-track {
+  position: relative;
+  width: 100%;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  overflow: visible;
+  margin: 2px 0;
+}
+
+.gauge-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--down), var(--accent) 55%, var(--up));
+}
+
+.gauge-marker {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 2.5px solid var(--accent);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+}
+
+.gauge-marker.zone-high {
+  border-color: var(--up);
+}
+
+.gauge-marker.zone-low {
+  border-color: var(--down);
+}
+
+.gauge-range {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.gauge-range span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* ---------- 추세 차트 카드 ---------- */
 .chart-card {
   margin-bottom: 18px;
@@ -1020,6 +1148,11 @@ body {
     gap: 12px;
   }
 
+  .gauge-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
   .bottom-grid {
     grid-template-columns: 1fr;
   }
@@ -1069,6 +1202,29 @@ body {
   .kpi-card {
     padding: 13px 12px 12px;
     border-radius: 15px;
+  }
+
+  .gauge-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .gauge-card {
+    padding: 11px 11px 10px;
+    border-radius: 13px;
+    gap: 6px;
+  }
+
+  .gauge-name {
+    font-size: 0.78rem;
+  }
+
+  .gauge-current {
+    font-size: 0.98rem;
+  }
+
+  .gauge-range {
+    font-size: 0.66rem;
   }
 
   .kpi-top {

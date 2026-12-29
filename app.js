@@ -22,6 +22,8 @@
     sourceInfo: document.getElementById("sourceInfo"),
     errorBanner: document.getElementById("errorBanner"),
     kpiGrid: document.getElementById("kpiGrid"),
+    gaugeSection: document.getElementById("gaugeSection"),
+    gaugeGrid: document.getElementById("gaugeGrid"),
     chartTabs: document.getElementById("chartTabs"),
     chartSubtitle: document.getElementById("chartSubtitle"),
     chartStats: document.getElementById("chartStats"),
@@ -207,6 +209,67 @@
       });
 
       els.kpiGrid.appendChild(card);
+    });
+  }
+
+  /* -------------------- 52주 최저–최고 게이지 렌더링 -------------------- */
+  function formatGaugeValue(val, decimals, unit) {
+    const numStr = formatNumber(val, decimals);
+    if (unit === "$") return `$${numStr}`;
+    return `${numStr}${unit ? `<span class="gauge-unit">${escapeHtml(unit)}</span>` : ""}`;
+  }
+
+  function formatGaugeBound(val, decimals, unit) {
+    const numStr = formatNumber(val, decimals);
+    if (unit === "$") return `$${numStr}`;
+    return `${numStr}${unit || ""}`;
+  }
+
+  function renderGauges52w() {
+    const items = Array.isArray(state.data?.gauges_52w) ? state.data.gauges_52w : [];
+    if (!els.gaugeSection || !els.gaugeGrid) return;
+
+    if (!items.length) {
+      els.gaugeSection.hidden = true;
+      return;
+    }
+
+    els.gaugeSection.hidden = false;
+    els.gaugeGrid.innerHTML = "";
+
+    items.forEach((item) => {
+      const decimals = typeof item.decimals === "number" ? item.decimals : 2;
+      const unit = item.unit || "";
+      const rawPct = typeof item.position_pct === "number" ? item.position_pct : 50;
+      const pct = Math.max(0, Math.min(100, rawPct));
+      const markerLeft = Math.max(4, Math.min(96, pct));
+      const zoneClass = pct >= 70 ? "zone-high" : pct <= 30 ? "zone-low" : "zone-mid";
+
+      const card = document.createElement("article");
+      card.className = "gauge-card";
+      card.setAttribute("role", "listitem");
+      card.setAttribute(
+        "aria-label",
+        `${item.name} 현재 ${formatGaugeBound(item.current, decimals, unit)}, 52주 범위 중 ${pct.toFixed(0)}% 위치`
+      );
+
+      card.innerHTML = `
+        <div class="gauge-head">
+          <h3 class="gauge-name">${escapeHtml(item.name)}</h3>
+          <span class="gauge-pct ${zoneClass}">${pct.toFixed(0)}%</span>
+        </div>
+        <div class="gauge-current">${formatGaugeValue(item.current, decimals, unit)}</div>
+        <div class="gauge-track" aria-hidden="true">
+          <div class="gauge-fill" style="width: ${pct.toFixed(1)}%"></div>
+          <span class="gauge-marker ${zoneClass}" style="left: ${markerLeft.toFixed(1)}%"></span>
+        </div>
+        <div class="gauge-range">
+          <span title="52주 최저">저 ${escapeHtml(formatGaugeBound(item.low_52w, decimals, unit))}</span>
+          <span title="52주 최고">고 ${escapeHtml(formatGaugeBound(item.high_52w, decimals, unit))}</span>
+        </div>
+      `;
+
+      els.gaugeGrid.appendChild(card);
     });
   }
 
@@ -475,6 +538,7 @@
     }
 
     renderKpis();
+    renderGauges52w();
     renderChartTabs();
     renderChart();
     renderNews();

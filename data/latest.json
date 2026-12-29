@@ -364,5 +364,117 @@
       "importance": "중요",
       "note": "서머타임 적용 기간에는 오후 10:30 개장"
     }
+  ],
+  "gauges_52w": [
+    {
+      "id": "kospi",
+      "name": "코스피",
+      "symbol": "^KS11",
+      "current": 2542.36,
+      "low_52w": 2360.18,
+      "high_52w": 2896.43,
+      "position_pct": 34.0,
+      "unit": "",
+      "decimals": 2
+    },
+    {
+      "id": "kosdaq",
+      "name": "코스닥",
+      "symbol": "^KQ11",
+      "current": 718.45,
+      "low_52w": 642.10,
+      "high_52w": 918.20,
+      "position_pct": 27.7,
+      "unit": "",
+      "decimals": 2
+    },
+    {
+      "id": "nasdaq",
+      "name": "나스닥",
+      "symbol": "^IXIC",
+      "current": 19482.15,
+      "low_52w": 15222.78,
+      "high_52w": 20204.58,
+      "position_pct": 85.5,
+      "unit": "",
+      "decimals": 2
+    },
+    {
+      "id": "sp500",
+      "name": "S&P 500",
+      "symbol": "^GSPC",
+      "current": 5974.07,
+      "low_52w": 4953.56,
+      "high_52w": 6099.97,
+      "position_pct": 89.0,
+      "unit": "",
+      "decimals": 2
+    },
+    {
+      "id": "usdkrw",
+      "name": "원/달러",
+      "symbol": "KRW=X",
+      "current": 1331.22,
+      "low_52w": 1280.50,
+      "high_52w": 1465.20,
+      "position_pct": 27.5,
+      "unit": "원",
+      "decimals": 2
+    },
+    {
+      "id": "usdjpy",
+      "name": "엔/달러",
+      "symbol": "JPY=X",
+      "current": 156.82,
+      "low_52w": 139.58,
+      "high_52w": 161.95,
+      "position_pct": 77.1,
+      "unit": "엔",
+      "decimals": 2
+    },
+    {
+      "id": "us10y",
+      "name": "미국 10년 금리",
+      "symbol": "^TNX",
+      "current": 4.48,
+      "low_52w": 3.60,
+      "high_52w": 4.74,
+      "position_pct": 77.2,
+      "unit": "%",
+      "decimals": 2
+    },
+    {
+      "id": "wti",
+      "name": "WTI 유가",
+      "symbol": "CL=F",
+      "current": 70.60,
+      "low_52w": 65.27,
+      "high_52w": 87.67,
+      "position_pct": 23.8,
+      "unit": "$",
+      "decimals": 2
+    },
+    {
+      "id": "gold",
+      "name": "금 선물",
+      "symbol": "GC=F",
+      "current": 2631.40,
+      "low_52w": 1984.30,
+      "high_52w": 2801.80,
+      "position_pct": 79.2,
+      "unit": "$",
+      "decimals": 2
+    },
+    {
+      "id": "btc",
+      "name": "비트코인",
+      "symbol": "BTC-USD",
+      "current": 94250,
+      "low_52w": 42180,
+      "high_52w": 108268,
+      "position_pct": 78.8,
+      "unit": "$",
+      "decimals": 0
+    }
   ]
 }

@@ -87,6 +87,19 @@ NEWS_RSS_URL = (
     "?hl=ko&gl=KR&ceid=KR:ko"
 )
 
+GAUGE_52W_SPECS = [
+    {"id": "kospi", "name": "코스피", "symbol": "^KS11", "unit": "", "decimals": 2},
+    {"id": "kosdaq", "name": "코스닥", "symbol": "^KQ11", "unit": "", "decimals": 2},
+    {"id": "nasdaq", "name": "나스닥", "symbol": "^IXIC", "unit": "", "decimals": 2},
+    {"id": "sp500", "name": "S&P 500", "symbol": "^GSPC", "unit": "", "decimals": 2},
+    {"id": "usdkrw", "name": "원/달러", "symbol": "KRW=X", "unit": "원", "decimals": 2},
+    {"id": "usdjpy", "name": "엔/달러", "symbol": "JPY=X", "unit": "엔", "decimals": 2},
+    {"id": "us10y", "name": "미국 10년 금리", "symbol": "^TNX", "unit": "%", "decimals": 2},
+    {"id": "wti", "name": "WTI 유가", "symbol": "CL=F", "unit": "$", "decimals": 2},
+    {"id": "gold", "name": "금 선물", "symbol": "GC=F", "unit": "$", "decimals": 2},
+    {"id": "btc", "name": "비트코인", "symbol": "BTC-USD", "unit": "$", "decimals": 0},
+]
+
 
 def http_get_text(url: str, timeout: int = 12) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
@@ -150,6 +163,64 @@ def fetch_yahoo_indicator(spec: dict[str, Any]) -> dict[str, Any] | None:
         "change": change,
         "change_pct": change_pct,
         "history": history,
+    }
+
+
+def fetch_yahoo_52w_gauge(spec: dict[str, Any]) -> dict[str, Any] | None:
+    encoded = urllib.parse.quote(spec["symbol"], safe="")
+    url = (
+        f"https://query1.finance.yahoo.com/v8/finance/chart/{encoded}"
+        "?range=1y&interval=1d"
+    )
+    raw = http_get_text(url)
+    payload = json.loads(raw)
+
+    result_list = payload.get("chart", {}).get("result") or []
+    if not result_list:
+        return None
+
+    result = result_list[0]
+    meta = result.get("meta") or {}
+    quotes = (result.get("indicators", {}).get("quote") or [{}])[0]
+    closes = [float(v) for v in (quotes.get("close") or []) if v is not None]
+    lows = [float(v) for v in (quotes.get("low") or []) if v is not None]
+    highs = [float(v) for v in (quotes.get("high") or []) if v is not None]
+
+    if not closes:
+        return None
+
+    decimals = spec["decimals"]
+    current_raw = meta.get("regularMarketPrice")
+    current_val = float(current_raw) if current_raw is not None else closes[-1]
+
+    low_52w_raw = meta.get("fiftyTwoWeekLow")
+    high_52w_raw = meta.get("fiftyTwoWeekHigh")
+    low_val = float(low_52w_raw) if low_52w_raw is not None else min(lows or closes)
+    high_val = float(high_52w_raw) if high_52w_raw is not None else max(highs or closes)
+
+    if high_val < low_val:
+        low_val, high_val = high_val, low_val
+
+    span = high_val - low_val
+    if span > 0:
+        pos_pct = ((current_val - low_val) / span) * 100.0
+        pos_pct = max(0.0, min(100.0, pos_pct))
+    else:
+        pos_pct = 50.0
+
+    def fmt_val(v: float) -> float | int:
+        return int(round(v)) if decimals == 0 else round(v, decimals)
+
+    return {
+        "id": spec["id"],
+        "name": spec["name"],
+        "symbol": spec["symbol"],
+        "current": fmt_val(current_val),
+        "low_52w": fmt_val(low_val),
+        "high_52w": fmt_val(high_val),
+        "position_pct": round(pos_pct, 1),
+        "unit": spec["unit"],
+        "decimals": decimals,
     }
 
 
@@ -371,6 +442,11 @@ def main() -> int:
         for item in existing.get("indicators", [])
         if isinstance(item, dict) and "id" in item
     }
+    existing_gauges_by_id = {
+        item["id"]: item
+        for item in existing.get("gauges_52w", [])
+        if isinstance(item, dict) and "id" in item
+    }
 
     indicators: list[dict[str, Any]] = []
     live_indicator_count = 0
@@ -388,6 +464,26 @@ def main() -> int:
 
         if spec["id"] in existing_by_id:
             indicators.append(existing_by_id[spec["id"]])
+
+    gauges_52w: list[dict[str, Any]] = []
+    live_gauge_count = 0
+
+    for spec in GAUGE_52W_SPECS:
+        try:
+            fetched_gauge = fetch_yahoo_52w_gauge(spec)
+            if fetched_gauge:
+                gauges_52w.append(fetched_gauge)
+                live_gauge_count += 1
+                print(
+                    f"[OK] 52W {spec['name']}: {fetched_gauge['current']} "
+                    f"({fetched_gauge['position_pct']}%)"
+                )
+                continue
+        except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError, KeyError) as exc:
+            print(f"[WARN] 52W {spec['name']} 수집 실패 (건너뜀/기존 유지): {exc}", file=sys.stderr)
+
+        if spec["id"] in existing_gauges_by_id:
+            gauges_52w.append(existing_gauges_by_id[spec["id"]])
 
     news: list[dict[str, str]] = []
     try:
@@ -425,13 +521,17 @@ def main() -> int:
         "indicators": indicators,
         "news": news,
         "schedule": schedule,
+        "gauges_52w": gauges_52w,
     }
 
     if args.dry_run:
         update_reports_index(now_kst, dry_run=True)
         print("\n--- DRY RUN 미리보기 ---")
         print(json.dumps(payload["meta"], ensure_ascii=False, indent=2))
-        print(f"지표 {len(indicators)}건 / 뉴스 {len(news)}건 / 일정 {len(schedule)}건")
+        print(
+            f"지표 {len(indicators)}건 / 52주 게이지 {len(gauges_52w)}건(실시간 {live_gauge_count}건) "
+            f"/ 뉴스 {len(news)}건 / 일정 {len(schedule)}건"
+        )
         return 0
 
     # 심층 브리핑 목록(reports/index.json)은 네트워크 상태와 무관하게 항상 최신화
