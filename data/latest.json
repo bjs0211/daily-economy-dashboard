@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "일간 경제리포트",
-    "updated_at": "2026-12-29T23:04:36+09:00",
-    "updated_label": "2026년 12월 29일 (화) 오후 11:04 기준",
+    "updated_at": "2026-12-30T07:31:34+09:00",
+    "updated_label": "2026년 12월 30일 (수) 오전 7:31 기준",
     "source": "Yahoo Finance 공개 시세 · Google News 경제 RSS",
     "is_sample": false
   },
@@ -16,10 +16,14 @@
       "decimals": 2,
       "delta_suffix": "",
       "tooltip": "한국 유가증권시장(코스피)에 상장된 대표 기업들의 주가 흐름을 종합한 지수예요. 국내 증시 전반의 분위기를 한눈에 볼 수 있어요.",
-      "value": 5238.44,
-      "change": 99.35,
-      "change_pct": 1.93,
+      "value": 5139.09,
+      "change": -107.34,
+      "change_pct": -2.05,
       "history": [
+        {
+          "date": "12-07",
+          "value": 5223.94
+        },
         {
           "date": "12-08",
           "value": 5328.41
@@ -75,10 +79,6 @@
         {
           "date": "12-28",
           "value": 5139.09
-        },
-        {
-          "date": "12-29",
-          "value": 5238.44
         }
       ]
     },
@@ -91,14 +91,10 @@
       "decimals": 2,
       "delta_suffix": "",
       "tooltip": "애플·엔비디아·마이크로소프트 등 미국 주요 기술·성장 기업들이 모여 있는 주가지수예요. 국내 반도체·IT 주가에도 큰 영향을 줘요.",
-      "value": 25090.63,
-      "change": -96.52,
-      "change_pct": -0.38,
+      "value": 24936.33,
+      "change": -154.3,
+      "change_pct": -0.61,
       "history": [
-        {
-          "date": "12-07",
-          "value": 23826.04
-        },
         {
           "date": "12-08",
           "value": 24026.11
@@ -154,6 +150,10 @@
         {
           "date": "12-28",
           "value": 25090.63
+        },
+        {
+          "date": "12-29",
+          "value": 24936.33
         }
       ]
     },
@@ -166,9 +166,9 @@
       "decimals": 2,
       "delta_suffix": "원",
       "tooltip": "미국 1달러를 바꾸는 데 필요한 원화 금액이에요. 숫자가 오르면 원화 가치가 낮아진 것(환율 상승)으로, 해외여행·수입 물가에는 부담이 커져요.",
-      "value": 1331.06,
-      "change": -2.19,
-      "change_pct": -0.16,
+      "value": 1331.7,
+      "change": -1.55,
+      "change_pct": -0.12,
       "history": [
         {
           "date": "12-08",
@@ -228,7 +228,7 @@
         },
         {
           "date": "12-29",
-          "value": 1331.06
+          "value": 1331.7
         }
       ]
     },
@@ -371,9 +371,9 @@
       "name": "코스피",
       "symbol": "^KS11",
       "current": 5238.44,
-      "low_52w": 4186.95,
+      "low_52w": 0.0,
       "high_52w": 9385.59,
-      "position_pct": 20.2,
+      "position_pct": 55.8,
       "unit": "",
       "decimals": 2
     },
@@ -382,9 +382,9 @@
       "name": "코스닥",
       "symbol": "^KQ11",
       "current": 761.8,
-      "low_52w": 618.74,
+      "low_52w": 0.0,
       "high_52w": 1229.42,
-      "position_pct": 23.4,
+      "position_pct": 62.0,
       "unit": "",
       "decimals": 2
     },
@@ -392,10 +392,10 @@
       "id": "nasdaq",
       "name": "나스닥",
       "symbol": "^IXIC",
-      "current": 25090.63,
+      "current": 24936.33,
       "low_52w": 20690.25,
       "high_52w": 27722.75,
-      "position_pct": 62.6,
+      "position_pct": 60.4,
       "unit": "",
       "decimals": 2
     },
@@ -403,10 +403,10 @@
       "id": "sp500",
       "name": "S&P 500",
       "symbol": "^GSPC",
-      "current": 7418.97,
+      "current": 7393.4,
       "low_52w": 6316.91,
       "high_52w": 7844.52,
-      "position_pct": 72.1,
+      "position_pct": 70.5,
       "unit": "",
       "decimals": 2
     },
@@ -414,10 +414,10 @@
       "id": "usdkrw",
       "name": "원/달러",
       "symbol": "KRW=X",
-      "current": 1331.06,
+      "current": 1331.64,
       "low_52w": 1308.56,
       "high_52w": 1587.7,
-      "position_pct": 8.1,
+      "position_pct": 8.3,
       "unit": "원",
       "decimals": 2
     },
@@ -425,10 +425,10 @@
       "id": "usdjpy",
       "name": "엔/달러",
       "symbol": "JPY=X",
-      "current": 162.72,
+      "current": 162.65,
       "low_52w": 152.28,
       "high_52w": 163.98,
-      "position_pct": 89.3,
+      "position_pct": 88.6,
       "unit": "엔",
       "decimals": 2
     },
@@ -439,7 +439,7 @@
       "current": 5.06,
       "low_52w": 3.96,
       "high_52w": 5.36,
-      "position_pct": 78.4,
+      "position_pct": 78.7,
       "unit": "%",
       "decimals": 2
     },
@@ -447,10 +447,10 @@
       "id": "wti",
       "name": "WTI 유가",
       "symbol": "CL=F",
-      "current": 79.98,
+      "current": 78.75,
       "low_52w": 55.76,
       "high_52w": 119.48,
-      "position_pct": 38.0,
+      "position_pct": 36.1,
       "unit": "$",
       "decimals": 2
     },
@@ -458,10 +458,10 @@
       "id": "gold",
       "name": "금 선물",
       "symbol": "GC=F",
-      "current": 3603.9,
+      "current": 3556.2,
       "low_52w": 3425.2,
       "high_52w": 5586.2,
-      "position_pct": 8.3,
+      "position_pct": 6.1,
       "unit": "$",
       "decimals": 2
     },
@@ -469,10 +469,10 @@
       "id": "btc",
       "name": "비트코인",
       "symbol": "BTC-USD",
-      "current": 48177,
+      "current": 48092,
       "low_52w": 40864,
       "high_52w": 97861,
-      "position_pct": 12.8,
+      "position_pct": 12.7,
       "unit": "$",
       "decimals": 0
     }
