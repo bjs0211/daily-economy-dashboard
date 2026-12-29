@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "일간 경제리포트",
-    "updated_at": "2026-12-29T22:30:08+09:00",
-    "updated_label": "2026년 12월 29일 (화) 오후 10:30 기준",
+    "updated_at": "2026-12-29T22:55:09+09:00",
+    "updated_label": "2026년 12월 29일 (화) 오후 10:55 기준",
     "source": "Yahoo Finance 공개 시세 · Google News 경제 RSS",
     "is_sample": false
   },
@@ -166,8 +166,8 @@
       "decimals": 2,
       "delta_suffix": "원",
       "tooltip": "미국 1달러를 바꾸는 데 필요한 원화 금액이에요. 숫자가 오르면 원화 가치가 낮아진 것(환율 상승)으로, 해외여행·수입 물가에는 부담이 커져요.",
-      "value": 1331.31,
-      "change": -1.94,
+      "value": 1331.22,
+      "change": -2.03,
       "change_pct": -0.15,
       "history": [
         {
@@ -228,7 +228,7 @@
         },
         {
           "date": "12-29",
-          "value": 1331.31
+          "value": 1331.22
         }
       ]
     },
@@ -241,14 +241,10 @@
       "decimals": 2,
       "delta_suffix": "%p",
       "tooltip": "전 세계 대출 금리와 자산 가격의 기준이 되는 대표적인 시장 금리예요. 이 금리가 빠르게 오르면 주식·부동산 시장에는 부담이 커지는 경향이 있어요.",
-      "value": 5.04,
-      "change": 0.01,
-      "change_pct": 0.2,
+      "value": 5.06,
+      "change": 0.02,
+      "change_pct": 0.4,
       "history": [
-        {
-          "date": "12-07",
-          "value": 5.0
-        },
         {
           "date": "12-08",
           "value": 5.0
@@ -304,6 +300,10 @@
         {
           "date": "12-28",
           "value": 5.04
+        },
+        {
+          "date": "12-29",
+          "value": 5.06
         }
       ]
     }
