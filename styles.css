@@ -212,40 +212,52 @@ body {
 
 /* ---------- 상단 메인 탭 (실시간 지표 / 심층 브리핑) ---------- */
 .main-nav {
-  display: inline-grid;
-  grid-template-columns: repeat(2, minmax(136px, 1fr));
-  gap: 6px;
-  padding: 5px;
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 6px;
   background: var(--bg-card);
-  border: 1px solid var(--border-card);
-  border-radius: 14px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 16px;
   box-shadow: var(--shadow-card);
   margin-bottom: 18px;
 }
 
 .main-tab {
-  border: none;
-  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border: 1px solid transparent;
+  background: var(--bg-subtle);
   color: var(--text-secondary);
   font-family: inherit;
-  font-size: 0.92rem;
-  font-weight: 700;
-  padding: 9px 18px;
-  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  padding: 10px 18px;
+  border-radius: 12px;
   cursor: pointer;
-  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
 }
 
 .main-tab:hover {
   color: var(--text-primary);
-  background: var(--bg-subtle);
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.main-tab:active {
+  transform: scale(0.985);
 }
 
 .main-tab.is-active,
 .main-tab[aria-selected="true"] {
   background: var(--accent);
   color: #ffffff;
-  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.24);
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.32), 0 1px 3px rgba(15, 23, 42, 0.16);
 }
 
 .tab-panel[hidden] {
@@ -336,6 +348,51 @@ body {
   line-height: 1.6;
 }
 
+.briefing-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 18px;
+  margin-bottom: 12px;
+  text-align: center;
+  border-radius: var(--radius-md);
+  background: var(--up-soft);
+  border: 1px solid var(--up);
+  color: var(--text-primary);
+}
+
+.briefing-error[hidden] {
+  display: none;
+}
+
+.briefing-error-msg {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.briefing-error-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 11px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(29, 78, 216, 0.28);
+}
+
+.briefing-error-btn:hover {
+  filter: brightness(1.06);
+}
+
 .briefing-frame-wrap {
   width: 100%;
   border-radius: 14px;
@@ -346,7 +403,7 @@ body {
 
 .briefing-iframe {
   width: 100%;
-  min-height: 78vh;
+  min-height: 85vh;
   border: 0;
   display: block;
   background: #f1f5f9;
@@ -1080,12 +1137,15 @@ body {
     display: grid;
     width: 100%;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 5px;
     margin-bottom: 14px;
   }
 
   .main-tab {
-    font-size: 0.86rem;
-    padding: 9px 10px;
+    min-height: 46px;
+    font-size: 0.94rem;
+    padding: 10px 12px;
   }
 
   .briefing-card {
@@ -1099,6 +1159,7 @@ body {
   .briefing-select {
     flex: 1;
     min-width: 0;
+    height: 42px;
   }
 
   .briefing-actions {
@@ -1107,9 +1168,10 @@ body {
 
   .briefing-open-btn {
     width: 100%;
+    min-height: 42px;
   }
 
   .briefing-iframe {
-    min-height: 72vh;
+    min-height: 85vh;
   }
 }

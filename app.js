@@ -52,6 +52,9 @@
     briefingTitle: document.getElementById("briefingTitle"),
     briefingStatus: document.getElementById("briefingStatus"),
     briefingEmpty: document.getElementById("briefingEmpty"),
+    briefingError: document.getElementById("briefingError"),
+    briefingErrorMsg: document.getElementById("briefingErrorMsg"),
+    briefingErrorLink: document.getElementById("briefingErrorLink"),
     briefingFrameWrap: document.getElementById("briefingFrameWrap"),
     reportFrame: document.getElementById("reportFrame"),
   };
@@ -527,25 +530,51 @@
     }
   }
 
+  function showBriefingError(message, href) {
+    els.briefingErrorMsg.textContent = message;
+    if (href) {
+      els.briefingErrorLink.href = href;
+      els.briefingErrorLink.hidden = false;
+    } else {
+      els.briefingErrorLink.hidden = true;
+    }
+    els.briefingError.hidden = false;
+  }
+
+  function hideBriefingError() {
+    els.briefingError.hidden = true;
+  }
+
   function resizeReportFrame() {
     try {
       const doc = els.reportFrame.contentDocument || els.reportFrame.contentWindow?.document;
       if (!doc || !doc.body) return;
+      const bodyText = (doc.body.innerText || "").trim();
+      if (!bodyText && !doc.body.children.length) {
+        showBriefingError(
+          "리포트 화면이 비어 있습니다. 아래 버튼으로 새 창에서 열어 확인해 주세요.",
+          els.reportOpenNew.href
+        );
+        return;
+      }
+      hideBriefingError();
       const h = Math.max(
         doc.documentElement?.scrollHeight || 0,
         doc.body.scrollHeight || 0
       );
+      const minPx = Math.round(window.innerHeight * 0.85);
       if (h > 300) {
-        els.reportFrame.style.height = `${h + 24}px`;
+        els.reportFrame.style.height = `${Math.max(h + 24, minPx)}px`;
       }
     } catch (_) {
-      // 동일 출처 접근 불가 시 기본 min-height 유지
+      // 동일 출처 접근 불가 시 기본 min-height(85vh) 유지
     }
   }
 
-  function selectReport(file) {
+  async function selectReport(file) {
     const report = state.reports.find((r) => r.file === file) || state.reports[0];
     if (!report) {
+      hideBriefingError();
       els.briefingEmpty.hidden = false;
       els.briefingFrameWrap.hidden = true;
       els.reportOpenNew.hidden = true;
@@ -558,16 +587,33 @@
     els.reportSelect.value = report.file;
 
     const safeHref = encodeRelativePath(report.file);
+    hideBriefingError();
     els.briefingEmpty.hidden = true;
     els.briefingFrameWrap.hidden = false;
     els.reportOpenNew.hidden = false;
     els.reportOpenNew.href = safeHref;
+    els.briefingErrorLink.href = safeHref;
 
     els.briefingTitle.textContent = report.title || `${report.label || report.date} 심층 브리핑`;
-    els.briefingStatus.textContent = `${report.label || report.date} 리포트`;
+    els.briefingStatus.textContent = `${report.label || report.date} 리포트를 불러오는 중...`;
 
     els.reportFrame.style.height = "";
-    els.reportFrame.src = `${safeHref}?t=${Date.now()}`;
+    const bustUrl = `${safeHref}?t=${Date.now()}`;
+
+    try {
+      const check = await fetch(bustUrl, { cache: "no-store" });
+      if (!check.ok) throw new Error(`HTTP ${check.status}`);
+      els.reportFrame.src = bustUrl;
+      els.briefingStatus.textContent = `${report.label || report.date} 리포트`;
+    } catch (err) {
+      els.briefingFrameWrap.hidden = true;
+      els.briefingStatus.textContent = "리포트 로딩 실패";
+      showBriefingError(
+        `리포트 파일(${report.file})을 불러오지 못했습니다. 아래 버튼으로 새 창에서 열어 보거나 잠시 후 다시 시도해 주세요.`,
+        safeHref
+      );
+      console.error("Failed to load report file:", err);
+    }
   }
 
   async function loadReportsIndex(isManual = false) {
@@ -605,10 +651,14 @@
       selectReport(targetFile);
     } catch (err) {
       els.reportCountBadge.textContent = "0건";
-      els.briefingEmpty.hidden = false;
+      els.briefingEmpty.hidden = true;
       els.briefingFrameWrap.hidden = true;
       els.reportOpenNew.hidden = true;
       els.briefingStatus.textContent = "리포트 목록(reports/index.json)을 불러오지 못했습니다.";
+      showBriefingError(
+        "리포트 목록(reports/index.json)을 불러오지 못했습니다. 새로고침하거나 아래 버튼으로 첫 리포트를 직접 열어 보세요.",
+        "./reports/2026-12-29.html"
+      );
       console.error("Failed to load reports index:", err);
     }
   }
@@ -626,6 +676,12 @@
       selectReport(e.target.value);
     });
     els.reportFrame.addEventListener("load", resizeReportFrame);
+    els.reportFrame.addEventListener("error", () => {
+      showBriefingError(
+        "리포트 화면을 표시하는 중 오류가 발생했습니다. 아래 버튼으로 새 창에서 바로 확인해 주세요.",
+        els.reportOpenNew.href
+      );
+    });
 
     if (window.location.hash === "#briefing") {
       switchMainTab("briefing");
