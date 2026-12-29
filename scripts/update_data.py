@@ -28,6 +28,8 @@ from typing import Any
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT_DIR / "data" / "latest.json"
+REPORTS_DIR = ROOT_DIR / "reports"
+REPORTS_INDEX_PATH = REPORTS_DIR / "index.json"
 
 KST = dt.timezone(dt.timedelta(hours=9))
 WEEKDAY_KO = ["월", "화", "수", "목", "금", "토", "일"]
@@ -272,6 +274,87 @@ def load_existing_data() -> dict[str, Any]:
     return {}
 
 
+def parse_date_from_text(text: str) -> dt.date | None:
+    iso_match = re.search(r"(\d{4})[-_.](\d{1,2})[-_.](\d{1,2})", text)
+    if iso_match:
+        y, m, d = map(int, iso_match.groups())
+        try:
+            return dt.date(y, m, d)
+        except ValueError:
+            pass
+
+    ko_match = re.search(r"(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일", text)
+    if ko_match:
+        y, m, d = map(int, ko_match.groups())
+        try:
+            return dt.date(y, m, d)
+        except ValueError:
+            pass
+
+    return None
+
+
+def extract_html_title(html_path: Path) -> str:
+    try:
+        head = html_path.read_text(encoding="utf-8", errors="replace")[:8192]
+        m = re.search(r"<title[^>]*>(.*?)</title>", head, flags=re.IGNORECASE | re.DOTALL)
+        if m:
+            return clean_html_text(m.group(1))
+    except OSError:
+        pass
+    return html_path.stem
+
+
+def update_reports_index(now_kst: dt.datetime, dry_run: bool = False) -> list[dict[str, str]]:
+    """reports/*.html 파일을 스캔해 최신순으로 reports/index.json을 갱신합니다."""
+    if not REPORTS_DIR.exists():
+        return []
+
+    entries: list[dict[str, str]] = []
+    for html_path in sorted(REPORTS_DIR.glob("*.html")):
+        if html_path.name.lower() == "index.html":
+            continue
+
+        title = extract_html_title(html_path)
+        parsed_date = parse_date_from_text(html_path.stem) or parse_date_from_text(title)
+
+        if parsed_date:
+            date_str = parsed_date.isoformat()
+            weekday = WEEKDAY_KO[parsed_date.weekday()]
+            label = f"{parsed_date.year}년 {parsed_date.month}월 {parsed_date.day}일 ({weekday})"
+        else:
+            date_str = html_path.stem
+            label = html_path.stem
+
+        entries.append(
+            {
+                "date": date_str,
+                "label": label,
+                "title": title or label,
+                "file": f"reports/{html_path.name}",
+            }
+        )
+
+    entries.sort(key=lambda item: (item["date"], item["file"]), reverse=True)
+
+    index_payload = {
+        "updated_at": now_kst.isoformat(timespec="seconds"),
+        "reports": entries,
+    }
+
+    if dry_run:
+        print(f"[DRY RUN] 심층 브리핑 리포트 {len(entries)}건 발견")
+        return entries
+
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    with REPORTS_INDEX_PATH.open("w", encoding="utf-8") as f:
+        json.dump(index_payload, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+    print(f"[OK] {REPORTS_INDEX_PATH} 갱신 완료 ({len(entries)}건)")
+    return entries
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="일간 경제리포트 JSON 데이터 자동 갱신")
     parser.add_argument(
@@ -345,10 +428,14 @@ def main() -> int:
     }
 
     if args.dry_run:
+        update_reports_index(now_kst, dry_run=True)
         print("\n--- DRY RUN 미리보기 ---")
         print(json.dumps(payload["meta"], ensure_ascii=False, indent=2))
         print(f"지표 {len(indicators)}건 / 뉴스 {len(news)}건 / 일정 {len(schedule)}건")
         return 0
+
+    # 심층 브리핑 목록(reports/index.json)은 네트워크 상태와 무관하게 항상 최신화
+    update_reports_index(now_kst, dry_run=False)
 
     if live_indicator_count == 0 and existing:
         print("[INFO] 실시간 수집된 지표가 없어 기존 data/latest.json을 그대로 보존합니다.")

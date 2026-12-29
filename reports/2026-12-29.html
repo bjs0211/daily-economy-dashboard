@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>데일리 경제·시장 브리핑 | 2026년 12월 29일 (화)</title>
+<style>
+  /* Visual Macro Dashboard (Rev 3) · At-a-Glance KPI Range-Gauge Grid · Crisp Light Slate Canvas (#F1F5F9 / #FFFFFF / #0F172A / #0F4C81) · High Legibility (14–16px body/labels, 12.5px+ SVG) · Zero JS · Self-Contained */
+
+  :root {
+    --bg: #F1F5F9;
+    --card: #FFFFFF;
+    --ink: #0F172A;
+    --ink2: #1E293B;
+    --mute: #475569;
+    --line: #CBD5E1;
+    --line-soft: #E2E8F0;
+    --accent: #0F4C81;
+    --accent-soft: #EFF6FF;
+    --accent-text: #0C3B66;
+    --pos: #047857;
+    --pos-soft: #ECFDF5;
+    --pos-border: #A7F3D0;
+    --neg: #B91C1C;
+    --neg-soft: #FEF2F2;
+    --neg-border: #FECACA;
+    --warn: #92400E;
+    --warn-soft: #FFFBEB;
+    --warn-border: #FDE68A;
+    --font-sans: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'SFMono-Regular', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    padding: 24px clamp(14px, 3vw, 40px) 64px;
+    max-width: 1360px;
+    margin-inline: auto;
+  }
+
+  a {
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  a:hover { color: var(--ink); }
+
+  /* Header Bar */
+  .dash-header {
+    background: var(--ink);
+    color: #FFFFFF;
+    padding: 24px 28px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+  }
+  .header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-size: 13.5px;
+    color: #CBD5E1;
+    margin-bottom: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  .header-meta .badge-sample {
+    background: #1D4ED8;
+    color: #FFFFFF;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12.5px;
+  }
+  h1 {
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+    line-height: 1.28;
+    margin: 0 0 8px;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+  }
+  .header-sub {
+    font-size: 15.5px;
+    color: #E2E8F0;
+    margin: 0;
+    max-width: 78ch;
+  }
+
+  /* Top 3 Signal Pills + Verify Strip */
+  .signals-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .sig-card {
+    background: var(--card);
+    border: 1px solid var(--line-soft);
+    border-top: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 14px 18px;
+  }
+  .sig-card.neg-top { border-top-color: var(--neg); }
+  .sig-card.pos-top { border-top-color: var(--pos); }
+  .sig-tag {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--accent-text);
+    margin-bottom: 4px;
+    font-family: var(--font-mono);
+  }
+  .sig-card.neg-top .sig-tag { color: var(--neg); }
+  .sig-card.pos-top .sig-tag { color: var(--pos); }
+  .sig-text {
+    font-size: 14.5px;
+    color: var(--ink2);
+    font-weight: 500;
+    line-height: 1.48;
+  }
+  .sig-text strong { color: var(--ink); font-weight: 800; }
+
+  .verify-strip {
+    background: var(--warn-soft);
+    border: 1px solid var(--warn-border);
+    border-left: 5px solid #D97706;
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    align-items: center;
+    font-size: 14px;
+    color: var(--ink2);
+  }
+  .verify-label {
+    font-weight: 800;
+    color: var(--warn);
+    white-space: nowrap;
+  }
+  .v-pill {
+    background: #FFFFFF;
+    border: 1px solid var(--warn-border);
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* Section Wrapper */
+  .section-block {
+    margin-top: 26px;
+  }
+  .sec-title-bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-bottom: 12px;
+    padding-left: 2px;
+  }
+  h2 {
+    font-size: clamp(19px, 2.2vw, 23px);
+    font-weight: 800;
+    color: var(--ink);
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+  .sec-hint {
+    font-size: 13.5px;
+    color: var(--mute);
+    font-weight: 500;
+  }
+
+  /* 10-Card KPI Range Gauge Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    padding: 14px 14px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .kpi-name {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .kpi-sub {
+    font-size: 12.5px;
+    color: var(--mute);
+    font-weight: 500;
+  }
+  .kpi-chg {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .kpi-chg.up { background: var(--pos-soft); color: var(--pos); }
+  .kpi-chg.dn { background: var(--neg-soft); color: var(--neg); }
+  .kpi-chg.flat { background: #F1F5F9; color: var(--mute); }
+
+  .kpi-val {
+    font-family: var(--font-mono);
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 4px 0 8px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .kpi-gauge-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .kpi-note {
+    font-size: 12.5px;
+    color: var(--mute);
+    margin-top: 6px;
+    line-height: 1.35;
+  }
+  .kpi-note strong { color: var(--ink2); }
+
+  /* DXY Visual Split Card */
+  .dxy-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .dxy-box {
+    background: var(--card);
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dxy-box.strong { border-left: 5px solid var(--neg); }
+  .dxy-box.weak { border-left: 5px solid var(--pos); }
+  .dxy-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .dxy-box.strong .dxy-head { color: var(--neg); }
+  .dxy-box.weak .dxy-head { color: var(--pos); }
+  .dxy-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .d-pill {
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: #F8FAFC;
+    border: 1px solid var(--line-soft);
+    color: var(--ink2);
+  }
+  .d-pill strong { color: var(--ink); }
+
+  /* Panel Card for Diagrams */
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    padding: 20px 22px;
+  }
+  .panel-title {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 0 0 12px;
+  }
+  .svg-scroll {
+    width: 100%;
+    overflow-x: auto;
+  }
+  .svg-scroll svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .chart-cap {
+    font-size: 13px;
+    color: var(--mute);
+    margin-top: 10px;
+    line-height: 1.45;
+  }
+
+  /* Two-Column Charts */
+  .charts-2col {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 14px;
+  }
+  .div-pills {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .div-item {
+    background: var(--card);
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--ink2);
+  }
+  .div-item strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 3px;
+    color: var(--ink);
+  }
+  .div-item.up-b { border-left: 4px solid var(--pos); }
+  .div-item.dn-b { border-left: 4px solid var(--neg); }
+  .div-item.warn-b { border-left: 4px solid #D97706; }
+
+  /* Bull vs Bear Graphic Scorecard */
+  .bb-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .bb-card {
+    background: var(--card);
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .bb-card.bull { border-top: 5px solid var(--pos); }
+  .bb-card.bear { border-top: 5px solid var(--neg); }
+  .bb-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .bb-card.bull .bb-head { color: var(--pos); }
+  .bb-card.bear .bb-head { color: var(--neg); }
+  .bb-score {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--pos-soft);
+    color: var(--pos);
+  }
+  .bb-card.bear .bb-score { background: var(--neg-soft); color: var(--neg); }
+  .bb-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bb-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 14.5px;
+    line-height: 1.48;
+    color: var(--ink2);
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #F8FAFC;
+  }
+  .bb-row strong { color: var(--ink); }
+  .bb-ico {
+    font-size: 14px;
+    font-weight: 800;
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .bull .bb-ico { background: var(--pos-soft); color: var(--pos); border: 1px solid var(--pos-border); }
+  .bear .bb-ico { background: var(--neg-soft); color: var(--neg); border: 1px solid var(--neg-border); }
+
+  /* 3 Self-Check Question Tiles */
+  .q-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .q-tile {
+    background: var(--accent-soft);
+    border: 1px solid #BFDBFE;
+    border-radius: 10px;
+    padding: 15px 18px;
+  }
+  .q-num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent-text);
+    margin-bottom: 5px;
+  }
+  .q-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .q-desc {
+    font-size: 14px;
+    color: var(--ink2);
+    line-height: 1.48;
+  }
+
+  /* D-Day Visual Timeline Cards */
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .cal-card {
+    background: var(--card);
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cal-card.hot {
+    border-color: #FCA5A5;
+    border-top: 4px solid var(--neg);
+  }
+  .cal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .d-badge {
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    white-space: nowrap;
+  }
+  .cal-card.hot .d-badge {
+    background: var(--neg-soft);
+    color: var(--neg);
+  }
+  .cal-date {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--mute);
+  }
+  .cal-name {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .cal-cons {
+    font-size: 13.5px;
+    background: #F8FAFC;
+    border: 1px solid var(--line-soft);
+    border-radius: 6px;
+    padding: 5px 10px;
+    color: var(--ink2);
+  }
+  .cal-cons strong { color: var(--ink); }
+  .cal-dir {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13.5px;
+    line-height: 1.42;
+  }
+  .dir-good { color: var(--pos); font-weight: 700; }
+  .dir-bad { color: var(--neg); font-weight: 700; }
+  .dir-neu { color: var(--accent-text); font-weight: 700; }
+
+  /* Sources & Footer */
+  .sources-card {
+    background: var(--card);
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-top: 28px;
+  }
+  .sources-card h3 {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0 0 10px;
+    color: var(--ink);
+  }
+  .sources-list {
+    margin: 0;
+    padding-left: 20px;
+    column-count: 3;
+    column-gap: 24px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--mute);
+  }
+  .sources-list li { margin-bottom: 3px; break-inside: avoid; }
+  .footer-note {
+    text-align: center;
+    font-size: 13px;
+    color: var(--mute);
+    margin-top: 16px;
+  }
+
+  /* Responsive */
+  @media screen and (max-width: 1180px) {
+    .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+    .cal-grid { grid-template-columns: repeat(2, 1fr); }
+    .div-pills { grid-template-columns: repeat(2, 1fr); }
+    .sources-list { column-count: 2; }
+  }
+  @media screen and (max-width: 860px) {
+    .signals-row, .dxy-split, .charts-2col, .bb-grid, .q-grid { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .cal-grid { grid-template-columns: 1fr; }
+    .sources-list { column-count: 1; }
+  }
+  @media screen and (max-width: 520px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+    .div-pills { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    @page { size: A4; margin: 10mm 8mm; background: #fff; }
+    body { background: #fff; padding: 0; }
+    .kpi-card, .sig-card, .cal-card, .panel, .bb-card, .q-tile, .dxy-box { break-inside: avoid; }
+  }
+
+/* === Targeted Rev 4 Overrides: Single-glance Sections 1 & 2 === */
+.panel-compact { padding: 12px 14px; }
+.svg-fit { width: 100%; overflow: visible; }
+.svg-fit svg { width: 100%; height: auto; display: block; min-width: 0 !important; }
+.charts-2col-fit {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.14fr);
+  gap: 10px;
+  align-items: stretch;
+}
+.charts-2col-fit .panel { padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between; }
+.charts-2col-fit .panel-title { font-size: 13.5px; margin-bottom: 6px; padding-bottom: 5px; }
+.charts-2col-fit .chart-cap { font-size: 12px; margin-top: 6px; line-height: 1.35; }
+.div-pills-fit {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.div-pills-fit .div-item {
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.38;
+}
+.div-pills-fit .div-item strong { font-size: 12.5px; margin-bottom: 2px; }
+.kpi-pct-tag {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #E2E8F0;
+  color: #0F172A;
+  font-size: 11.5px;
+  font-weight: 800;
+  margin-left: 3px;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 780px) {
+  .charts-2col-fit { grid-template-columns: 1fr; }
+  .div-pills-fit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+/* === Rev 5: Subtle Background Daily OHLC Candlestick / Close Sparkline === */
+.kpi-card { position: relative; overflow: hidden; }
+.kpi-card > *:not(.kpi-bg-chart) { position: relative; z-index: 1; }
+.kpi-bg-chart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.kpi-bg-tag {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  z-index: 1;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #64748B;
+  opacity: 0.72;
+  letter-spacing: -0.01em;
+  pointer-events: none;
+}
+
+</style>
+</head>
+<body>
+
+<!-- TOP DASHBOARD HEADER -->
+<header class="dash-header">
+  <div class="header-meta">
+    <span class="badge-sample">08:00 KST 정기 발행 샘플 · 비주얼 대시보드</span>
+    <span><strong>기준일:</strong> 2026년 12월 27일(일)</span>
+    <span><strong>최신 종가:</strong> 12월 24일(목) 정규장 (25일 성탄절 휴장)</span>
+    <span><strong>렌즈:</strong> 글로벌·한국 매크로 &amp; 섹터 중심</span>
+  </div>
+  <h1>무역휴전 연장에 연말 반등, 하지만 국채 5.03% · 근원 PCE 3.4%가 상단 제한</h1>
+  <p class="header-sub">
+    미·중 무역휴전 6개월 연장 및 유가 안정(+요인) vs 미 국채 5% · 수출통제법 · 반도체 이탈(−요인). 연말 핵심 변수와 52주 위치 게이지를 한 화면에 정리했습니다.
+  </p>
+</header>
+
+<!-- TOP 3 SIGNALS -->
+<div class="signals-row" aria-label="오늘의 핵심 시장 시그널">
+  <div class="sig-card neg-top">
+    <div class="sig-tag">SIGNAL 01 · 할인율 재압박</div>
+    <div class="sig-text">근원 PCE <strong>3.4%</strong>(3년 최고) · GDP <strong>4.3%</strong>로 1월 금리 인상 확률 <strong>82.7~85%</strong> 부각. 미 10Y <strong>5.03%</strong>(52주 고점 5.311% 근접).</div>
+  </div>
+  <div class="sig-card neg-top">
+    <div class="sig-tag">SIGNAL 02 · 반도체 역행</div>
+    <div class="sig-text">미·중 무역휴전 <strong>6개월 연장</strong> 호재에도 「<strong>수출통제현대화법</strong>」 · 중 보복 경고에 필라델피아 반도체(SOX)만 주간 <strong>−4.29%</strong> 이탈.</div>
+  </div>
+  <div class="sig-card pos-top">
+    <div class="sig-tag">SIGNAL 03 · 섹터 로테이션</div>
+    <div class="sig-text">12/24 S&amp;P 500 <strong>11개 전 섹터 상승</strong>(거래량 56%). 일간 통신·금융 우위, IT(<strong>+0.45%</strong>) 최하위. 연간 선두는 에너지(<strong>+38.9%</strong>).</div>
+  </div>
+</div>
+
+<!-- VERIFICATION FLAGS STRIP -->
+<div class="verify-strip" role="note">
+  <span class="verify-label">⚠ 추가 확인 필요</span>
+  <span class="v-pill">12/29 KOSDAQ 장중 실시간 지수 (12/28 마감 737.70 기준)</span>
+  <span class="v-pill">브렌트유 출처 편차 ($90.04 vs Investing $88.22)</span>
+  <span class="v-pill">이란 기뢰 피격 주장 독립 검증 미완</span>
+  <span class="v-pill">韓 CPI·수출입 / 美 무역수지 컨센서스 미확보</span>
+</div>
+
+<!-- 10-CARD KPI RANGE GAUGE GRID -->
+<section class="section-block" aria-label="10대 핵심 지표 52주 레인지 게이지">
+  <div class="sec-title-bar">
+    <h2>한눈에 보는 10대 지표 · 52주 최저–최고 정확 비례 게이지</h2>
+    <span class="sec-hint">좌 0% = 52주 최저 · 우 100% = 52주 최고 · 배경 = 최근 15거래일 종가 스파크라인 (고·저점 표기) · 초록=상승, 빨강=하락</span>
+  </div>
+
+  <div class="kpi-grid">
+
+    <!-- 1. S&P 500: Low 6316.91 | Cur 7430.93 | High 7844.52 | 72.9% | cx=157.7, w=151.7 -->
+    <div class="kpi-card">
+      <svg class="kpi-bg-chart" viewBox="0 0 220 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="sg29-sp500" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#047857" stop-opacity="0.16"/><stop offset="100%" stop-color="#047857" stop-opacity="0.01"/></linearGradient></defs><polygon points="10.0,140 10.0,59.8 24.3,56.9 38.6,56.8 52.9,74.9 67.1,73.2 81.4,80.2 95.7,88.0 110.0,81.1 124.3,62.1 138.6,53.1 152.9,49.0 167.1,51.7 181.4,46.5 195.7,42.0 210.0,43.0 210.0,140" fill="url(#sg29-sp500)"/><polyline points="10.0,59.8 24.3,56.9 38.6,56.8 52.9,74.9 67.1,73.2 81.4,80.2 95.7,88.0 110.0,81.1 124.3,62.1 138.6,53.1 152.9,49.0 167.1,51.7 181.4,46.5 195.7,42.0 210.0,43.0" fill="none" stroke="#047857" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" opacity="0.34"/><circle cx="195.7" cy="42.0" r="2.8" fill="#047857" opacity="0.78"/><text x="193.7" y="37.0" text-anchor="end" font-size="9.5" font-weight="800" fill="#047857" opacity="0.88">고 7,431</text><circle cx="95.7" cy="88.0" r="2.8" fill="#475569" opacity="0.78"/><text x="95.7" y="99.0" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569" opacity="0.88">저 6,893</text></svg>
+      <div>
+        <div class="kpi-top">
+          <div><div class="kpi-name">S&amp;P 500</div><div class="kpi-sub">12/28 美 마감</div></div>
+          <span class="kpi-chg dn">▼ −0.16%</span>
+        </div>
+        <div class="kpi-val">7,418.97</div>
+      </div>
+      <div class="kpi-gauge-wrap">
+        <svg viewBox="0 0 220 44" aria-label="S&P 500 52주 레인지 게이지 (72.9%)">
+          <rect x="6" y="14" width="208" height="8" rx="4" fill="#E2E8F0"/>
+          <rect x="6" y="14" width="150.1" height="8" rx="4" fill="#B91C1C" opacity="0.35"/>
+          <circle cx="156.1" cy="18" r="6.5" fill="#047857" stroke="#FFFFFF" stroke-width="2"/>
+          <text x="6" y="39" font-size="11.5" fill="#475569">저 6,317</text>
+          <text x="214" y="39" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="end">고 7,845</text>
+        </svg>
+        <div class="kpi-note">주간 +1.78% · 전일 −11.96pt · 고점 −5.4%<span class="kpi-pct-tag">72.1%</span></div>
+      </div>
+    </div>
+
+    <!-- 2. Nasdaq: Low 20690.25 | Cur 25187.15 | High 27722.75 | 63.9% | cx=139.0, w=133.0 -->
+    <div class="kpi-card">
+      <svg class="kpi-bg-chart" viewBox="0 0 220 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="sg29-nasdaq" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#047857" stop-opacity="0.16"/><stop offset="100%" stop-color="#047857" stop-opacity="0.01"/></linearGradient></defs><polygon points="10.0,140 10.0,72.1 24.3,67.7 38.6,66.8 52.9,83.0 67.1,77.4 81.4,83.5 95.7,88.0 110.0,80.4 124.3,59.0 138.6,48.6 152.9,45.8 167.1,51.8 181.4,45.5 195.7,42.0 210.0,44.1 210.0,140" fill="url(#sg29-nasdaq)"/><polyline points="10.0,72.1 24.3,67.7 38.6,66.8 52.9,83.0 67.1,77.4 81.4,83.5 95.7,88.0 110.0,80.4 124.3,59.0 138.6,48.6 152.9,45.8 167.1,51.8 181.4,45.5 195.7,42.0 210.0,44.1" fill="none" stroke="#047857" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" opacity="0.34"/><circle cx="195.7" cy="42.0" r="2.8" fill="#047857" opacity="0.78"/><text x="193.7" y="37.0" text-anchor="end" font-size="9.5" font-weight="800" fill="#047857" opacity="0.88">고 25,187</text><circle cx="95.7" cy="88.0" r="2.8" fill="#475569" opacity="0.78"/><text x="95.7" y="99.0" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569" opacity="0.88">저 23,106</text></svg>
+      <div>
+        <div class="kpi-top">
+          <div><div class="kpi-name">나스닥 종합</div><div class="kpi-sub">12/28 美 마감</div></div>
+          <span class="kpi-chg dn">▼ −0.38%</span>
+        </div>
+        <div class="kpi-val">25,090.63</div>
+      </div>
+      <div class="kpi-gauge-wrap">
+        <svg viewBox="0 0 220 44" aria-label="나스닥 52주 레인지 게이지 (63.9%)">
+          <rect x="6" y="14" width="208" height="8" rx="4" fill="#E2E8F0"/>
+          <rect x="6" y="14" width="130.1" height="8" rx="4" fill="#B91C1C" opacity="0.35"/>
+          <circle cx="136.1" cy="18" r="6.5" fill="#047857" stroke="#FFFFFF" stroke-width="2"/>
+          <text x="6" y="39" font-size="11.5" fill="#475569">저 20,690</text>
+          <text x="214" y="39" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="end">고 27,723</text>
+        </svg>
+        <div class="kpi-note">주간 +1.2% · 전일 −96.52pt · 고점 −9.5%<span class="kpi-pct-tag">62.6%</span></div>
+      </div>
+    </div>
+
+    <!-- 3. SOX: Low 7082.60 | Cur 9743.25 | High 14655.30 | 35.1% | cx=79.1, w=73.1 -->
+    <div class="kpi-card">
+      <svg class="kpi-bg-chart" viewBox="0 0 220 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="sg29-sox" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#047857" stop-opacity="0.16"/><stop offset="100%" stop-color="#047857" stop-opacity="0.01"/></linearGradient></defs><polygon points="10.0,140 10.0,81.5 24.3,83.4 38.6,73.8 52.9,88.0 67.1,75.7 81.4,85.0 95.7,86.5 110.0,69.1 124.3,42.5 138.6,42.0 152.9,44.3 167.1,59.5 181.4,53.9 195.7,56.8 210.0,54.1 210.0,140" fill="url(#sg29-sox)"/><polyline points="10.0,81.5 24.3,83.4 38.6,73.8 52.9,88.0 67.1,75.7 81.4,85.0 95.7,86.5 110.0,69.1 124.3,42.5 138.6,42.0 152.9,44.3 167.1,59.5 181.4,53.9 195.7,56.8 210.0,54.1" fill="none" stroke="#047857" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" opacity="0.34"/><circle cx="138.6" cy="42.0" r="2.8" fill="#047857" opacity="0.78"/><text x="138.6" y="37.0" text-anchor="middle" font-size="9.5" font-weight="800" fill="#047857" opacity="0.88">고 10,194</text><circle cx="52.9" cy="88.0" r="2.8" fill="#475569" opacity="0.78"/><text x="52.9" y="99.0" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569" opacity="0.88">저 8,795</text></svg>
+      <div>
+        <div class="kpi-top">
+          <div><div class="kpi-name">SOX 반도체</div><div class="kpi-sub">12/28 美 마감</div></div>
+          <span class="kpi-chg up">▲ +0.84%</span>
+        </div>
+        <div class="kpi-val">9,825.07</div>
+      </div>
+      <div class="kpi-gauge-wrap">
+        <svg viewBox="0 0 220 44" aria-label="SOX 52주 레인지 게이지 (35.1%)">
+          <rect x="6" y="14" width="208" height="8" rx="4" fill="#E2E8F0"/>
+          <rect x="6" y="14" width="75.3" height="8" rx="4" fill="#047857" opacity="0.35"/>
+          <circle cx="81.3" cy="18" r="6.5" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"/>
+          <text x="6" y="39" font-size="11.5" fill="#475569">저 7,083</text>
+          <text x="214" y="39" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="end">고 14,655</text>
+        </svg>
+        <div class="kpi-note">장비주 주도 반등 · 고점 −33.0%<span class="kpi-pct-tag">36.2%</span></div>
+      </div>
+    </div>
+
+    <!-- 4. KOSPI: Low 4146.48 | Cur 5246.43 | High 9385.59 | 21.0% | cx=49.7, w=43.7 | Res 5300 -> x=51.8 -->
+    <div class="kpi-card">
+      <svg class="kpi-bg-chart" viewBox="0 0 220 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="sg29-kospi" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#B91C1C" stop-opacity="0.16"/><stop offset="100%" stop-color="#B91C1C" stop-opacity="0.01"/></linearGradient></defs><polygon points="10.0,140 10.0,59.1 24.3,45.1 38.6,54.2 52.9,42.0 67.1,80.7 81.4,71.7 95.7,88.0 110.0,84.0 124.3,68.6 138.6,69.1 152.9,50.2 167.1,66.0 181.4,59.2 195.7,56.1 210.0,70.6 210.0,140" fill="url(#sg29-kospi)"/><polyline points="10.0,59.1 24.3,45.1 38.6,54.2 52.9,42.0 67.1,80.7 81.4,71.7 95.7,88.0 110.0,84.0 124.3,68.6 138.6,69.1 152.9,50.2 167.1,66.0 181.4,59.2 195.7,56.1 210.0,70.6" fill="none" stroke="#B91C1C" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" opacity="0.34"/><circle cx="52.9" cy="42.0" r="2.8" fill="#B91C1C" opacity="0.78"/><text x="52.9" y="37.0" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B91C1C" opacity="0.88">고 5,351</text><circle cx="95.7" cy="88.0" r="2.8" fill="#475569" opacity="0.78"/><text x="95.7" y="99.0" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569" opacity="0.88">저 5,010</text></svg>
+      <div>
+        <div class="kpi-top">
+          <div><div class="kpi-name">KOSPI</div><div class="kpi-sub">12/29 11:28 장중</div></div>
+          <span class="kpi-chg up">▲ +1.61%</span>
+        </div>
+        <div class="kpi-val">5,222.08</div>
+      </div>
+      <div class="kpi-gauge-wrap">
+        <svg viewBox="0 0 220 44" aria-label="KOSPI 52주 레인지 게이지 (21.0%)">
+          <rect x="6" y="14" width="208" height="8" rx="4" fill="#E2E8F0"/>
+          <rect x="6" y="14" width="42.7" height="8" rx="4" fill="#047857" opacity="0.35"/>
+          <line x1="51.8" y1="8" x2="51.8" y2="27" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="2 2"/>
+          <circle cx="48.7" cy="18" r="6.5" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"/>
+          <text x="6" y="39" font-size="11.5" fill="#475569">저 4,146</text>
+          <text x="108" y="39" font-size="10.5" font-weight="700" fill="#B91C1C" text-anchor="middle">점선 5,300 저항</text>
+          <text x="214" y="39" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="end">고 9,386</text>
+        </svg>
+        <div class="kpi-note">배당락일 반등 · 12/28 종가 5,139.09<span class="kpi-pct-tag">20.5%</span></div>
+      </div>
+    </div>
+
+    <!-- 5. KOSDAQ: Low 618.74 | Cur 737.23 | High 1229.42 | 19.4% | cx=46.4, w=40.4 -->
+    <div class="kpi-card">
+      <svg class="kpi-bg-chart" viewBox="0 0 220 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="sg29-kosdaq" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#047857" stop-opacity="0.16"/><stop offset="100%" stop-color="#047857" stop-opacity="0.01"/></linearGradient></defs><polygon points="10.0,140 10.0,88.0 24.3,68.3 38.6,72.6 52.9,64.5 67.1,87.5 81.4,64.2 95.7,58.5 110.0,65.6 124.3,55.9 138.6,52.9 152.9,42.0 167.1,55.2 181.4,58.5 195.7,61.5 210.0,61.0 210.0,140" fill="url(#sg29-kosdaq)"/><polyline points="10.0,88.0 24.3,68.3 38.6,72.6 52.9,64.5 67.1,87.5 81.4,64.2 95.7,58.5 110.0,65.6 124.3,55.9 138.6,52.9 152.9,42.0 167.1,55.2 181.4,58.5 195.7,61.5 210.0,61.0" fill="none" stroke="#047857" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" opacity="0.34"/><circle cx="152.9" cy="42.0" r="2.8" fill="#047857" opacity="0.78"/><text x="152.9" y="37.0" text-anchor="middle" font-size="9.5" font-weight="800" fill="#047857" opacity="0.88">고 759.2</text><circle cx="10.0" cy="88.0" r="2.8" fill="#475569" opacity="0.78"/><text x="12.0" y="99.0" text-anchor="start" font-size="9.5" font-weight="800" fill="#475569" opacity="0.88">저 707.3</text></svg>
+      <div>
+        <div class="kpi-top">
+          <div><div class="kpi-name">KOSDAQ</div><div class="kpi-sub">12/28 韓 마감</div></div>
+          <span class="kpi-chg up">▲ +0.06%</span>
+        </div>
+        <div class="kpi-val">737.70</div>
+      </div>
+      <div class="kpi-gauge-wrap">
+        <svg viewBox="0 0 220 44" aria-label="KOSDAQ 52주 레인지 게이지 (19.4%)">
+          <rect x="6" y="14" width="208" height="8" rx="4" fill="#E2E8F0"/>
+          <rect x="6" y="14" width="40.5" height="8" rx="4" fill="#047857" opacity="0.35"/>
+          <circle cx="46.5" cy="18" r="6.5" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"/>
+          <text x="6" y="39" font-size="11.5" fill="#475569">저 619</text>
+          <text x="214" y="39" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="end">고 1,229</text>
+        </svg>
+        <div class="kpi-note">12/29 장중 지수 추가 확인 필요<span class="kpi-pct-tag">19.5%</span></div>
+      </div>
+    </div>
+
+    <!-- 6. US 10Y Treasury: Low 3.962 | Cur 5.03 | High 5.311 | 79.2% | cx=170.7, w=164.7 -->
+    <div class="kpi-card">
+      <svg class="kpi-bg-chart" viewBox="0 0 220 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="sg29-us10y" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#047857" stop-opacity="0.16"/><stop offset="100%" stop-color="#047857" stop-opacity="0.01"/></linearGradient></defs><polygon points="10.0,140 10.0,50.2 24.3,50.2 38.6,65.6 52.9,67.4 67.1,77.9 81.4,83.4 95.7,88.0 110.0,75.2 124.3,57.8 138.6,56.0 152.9,49.1 167.1,48.6 181.4,44.7 195.7,43.8 210.0,42.0 210.0,140" fill="url(#sg29-us10y)"/><polyline points="10.0,50.2 24.3,50.2 38.6,65.6 52.9,67.4 67.1,77.9 81.4,83.4 95.7,88.0 110.0,75.2 124.3,57.8 138.6,56.0 152.9,49.1 167.1,48.6 181.4,44.7 195.7,43.8 210.0,42.0" fill="none" stroke="#047857" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" opacity="0.34"/><circle cx="210.0" cy="42.0" r="2.8" fill="#047857" opacity="0.78"/><text x="208.0" y="37.0" text-anchor="end" font-size="9.5" font-weight="800" fill="#047857" opacity="0.88">고 5.040%</text><circle cx="95.7" cy="88.0" r="2.8" fill="#475569" opacity="0.78"/><text x="95.7" y="99.0" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569" opacity="0.88">저 4.839%</text></svg>
+      <div>
+        <div class="kpi-top">
+          <div><div class="kpi-name">미 국채 10년물</div><div class="kpi-sub">12/28 美 마감</div></div>
+          <span class="kpi-chg dn">▲ +1bp</span>
+        </div>
+        <div class="kpi-val">5.04%</div>
+      </div>
+      <div class="kpi-gauge-wrap">
+        <svg viewBox="0 0 220 44" aria-label="미 국채 10년물 52주 게이지 (79.2%)">
+          <rect x="6" y="14" width="208" height="8" rx="4" fill="#E2E8F0"/>
+          <rect x="6" y="14" width="166.2" height="8" rx="4" fill="#B91C1C" opacity="0.38"/>
+          <circle cx="172.2" cy="18" r="6.5" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"/>
+          <text x="6" y="39" font-size="11.5" fill="#475569">저 3.962%</text>
+          <text x="214" y="39" font-size="11.5" font-weight="700" fill="#B91C1C" text-anchor="end">고 5.311%</text>
+        </svg>
+        <div class="kpi-note">5Y 입찰 4.888% · 고점 −27bp<span class="kpi-pct-tag">79.9%</span></div>
+      </div>
+    </div>
+
+    <!-- 7. DXY Dollar Index: Low 96.22 | Cur 106.06 | High 106.62 | 94.6% | cx=202.8, w=196.8 -->
+    <div class="kpi-card">
+      <svg class="kpi-bg-chart" viewBox="0 0 220 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="sg29-dxy" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#047857" stop-opacity="0.16"/><stop offset="100%" stop-color="#047857" stop-opacity="0.01"/></linearGradient></defs><polygon points="10.0,140 10.0,88.0 24.3,85.7 38.6,87.8 52.9,64.1 67.1,67.8 81.4,58.3 95.7,62.9 110.0,42.0 124.3,55.2 138.6,49.7 152.9,52.7 167.1,53.8 181.4,47.8 195.7,55.0 210.0,46.9 210.0,140" fill="url(#sg29-dxy)"/><polyline points="10.0,88.0 24.3,85.7 38.6,87.8 52.9,64.1 67.1,67.8 81.4,58.3 95.7,62.9 110.0,42.0 124.3,55.2 138.6,49.7 152.9,52.7 167.1,53.8 181.4,47.8 195.7,55.0 210.0,46.9" fill="none" stroke="#047857" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" opacity="0.34"/><circle cx="110.0" cy="42.0" r="2.8" fill="#047857" opacity="0.78"/><text x="110.0" y="37.0" text-anchor="middle" font-size="9.5" font-weight="800" fill="#047857" opacity="0.88">고 106.62</text><circle cx="10.0" cy="88.0" r="2.8" fill="#475569" opacity="0.78"/><text x="12.0" y="99.0" text-anchor="start" font-size="9.5" font-weight="800" fill="#475569" opacity="0.88">저 104.64</text></svg>
+      <div>
+        <div class="kpi-top">
+          <div><div class="kpi-name">DXY 달러지수</div><div class="kpi-sub">12/28 美 마감</div></div>
+          <span class="kpi-chg dn">▲ +0.24%</span>
+        </div>
+        <div class="kpi-val">106.41</div>
+      </div>
+      <div class="kpi-gauge-wrap">
+        <svg viewBox="0 0 220 44" aria-label="DXY 52주 게이지 (94.6%)">
+          <rect x="6" y="14" width="208" height="8" rx="4" fill="#E2E8F0"/>
+          <rect x="6" y="14" width="203.8" height="8" rx="4" fill="#B91C1C" opacity="0.42"/>
+          <circle cx="209.8" cy="18" r="6.5" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"/>
+          <text x="6" y="39" font-size="11.5" fill="#475569">저 96.22</text>
+          <text x="214" y="39" font-size="11.5" font-weight="700" fill="#B91C1C" text-anchor="end">고 106.62</text>
+        </svg>
+        <div class="kpi-note">쿠바 공습 위험회피 · 고점 코앞<span class="kpi-pct-tag">98.0%</span></div>
+      </div>
+    </div>
+
+    <!-- 8. USD/KRW: Low 1309.85 | Cur 1335.40 | High 1562.47 | 10.1% | cx=27.0, w=21.0 -->
+    <div class="kpi-card">
+      <svg class="kpi-bg-chart" viewBox="0 0 220 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="sg29-usdkrw" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#047857" stop-opacity="0.16"/><stop offset="100%" stop-color="#047857" stop-opacity="0.01"/></linearGradient></defs><polygon points="10.0,140 10.0,87.9 24.3,88.0 38.6,74.7 52.9,79.5 67.1,80.6 81.4,61.1 95.7,42.0 110.0,60.8 124.3,56.4 138.6,69.6 152.9,64.5 167.1,63.6 181.4,68.6 195.7,69.5 210.0,66.2 210.0,140" fill="url(#sg29-usdkrw)"/><polyline points="10.0,87.9 24.3,88.0 38.6,74.7 52.9,79.5 67.1,80.6 81.4,61.1 95.7,42.0 110.0,60.8 124.3,56.4 138.6,69.6 152.9,64.5 167.1,63.6 181.4,68.6 195.7,69.5 210.0,66.2" fill="none" stroke="#047857" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" opacity="0.34"/><circle cx="95.7" cy="42.0" r="2.8" fill="#047857" opacity="0.78"/><text x="95.7" y="37.0" text-anchor="middle" font-size="9.5" font-weight="800" fill="#047857" opacity="0.88">고 1,354.9</text><circle cx="24.3" cy="88.0" r="2.8" fill="#475569" opacity="0.78"/><text x="26.3" y="99.0" text-anchor="start" font-size="9.5" font-weight="800" fill="#475569" opacity="0.88">저 1,318.6</text></svg>
+      <div>
+        <div class="kpi-top">
+          <div><div class="kpi-name">원 / 달러 환율</div><div class="kpi-sub">12/29 11:50 KST</div></div>
+          <span class="kpi-chg up">고시 1,334.6원</span>
+        </div>
+        <div class="kpi-val">1,333.6원</div>
+      </div>
+      <div class="kpi-gauge-wrap">
+        <svg viewBox="0 0 220 44" aria-label="원달러 52주 레인지 게이지 (10.1%)">
+          <rect x="6" y="14" width="208" height="8" rx="4" fill="#E2E8F0"/>
+          <rect x="6" y="14" width="19.6" height="8" rx="4" fill="#0F4C81" opacity="0.38"/>
+          <circle cx="25.6" cy="18" r="6.5" fill="#0F4C81" stroke="#FFFFFF" stroke-width="2"/>
+          <text x="6" y="39" font-size="11.5" fill="#475569">저 1,310</text>
+          <text x="214" y="39" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="end">고 1,562</text>
+        </svg>
+        <div class="kpi-note">하나은행 −5.4원 · 12/28 종가 1,335.8<span class="kpi-pct-tag">9.4%</span></div>
+      </div>
+    </div>
+
+    <!-- 9. WTI Crude: Low 55.79 | Cur 80.93 | High 119.47 | 39.5% | cx=88.1, w=82.1 -->
+    <div class="kpi-card">
+      <svg class="kpi-bg-chart" viewBox="0 0 220 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="sg29-wti" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#B91C1C" stop-opacity="0.16"/><stop offset="100%" stop-color="#B91C1C" stop-opacity="0.01"/></linearGradient></defs><polygon points="10.0,140 10.0,57.3 24.3,53.4 38.6,55.0 52.9,55.5 67.1,81.8 81.4,80.0 95.7,88.0 110.0,75.4 124.3,61.1 138.6,62.3 152.9,56.9 167.1,42.0 181.4,59.0 195.7,61.0 210.0,65.6 210.0,140" fill="url(#sg29-wti)"/><polyline points="10.0,57.3 24.3,53.4 38.6,55.0 52.9,55.5 67.1,81.8 81.4,80.0 95.7,88.0 110.0,75.4 124.3,61.1 138.6,62.3 152.9,56.9 167.1,42.0 181.4,59.0 195.7,61.0 210.0,65.6" fill="none" stroke="#B91C1C" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" opacity="0.34"/><circle cx="167.1" cy="42.0" r="2.8" fill="#B91C1C" opacity="0.78"/><text x="167.1" y="37.0" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B91C1C" opacity="0.88">고 $84.34</text><circle cx="95.7" cy="88.0" r="2.8" fill="#475569" opacity="0.78"/><text x="95.7" y="99.0" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569" opacity="0.88">저 $76.08</text></svg>
+      <div>
+        <div class="kpi-top">
+          <div><div class="kpi-name">WTI 원유 선물</div><div class="kpi-sub">12/29 오전</div></div>
+          <span class="kpi-chg up">▼ −$0.84</span>
+        </div>
+        <div class="kpi-val">$80.10</div>
+      </div>
+      <div class="kpi-gauge-wrap">
+        <svg viewBox="0 0 220 44" aria-label="WTI 52주 게이지 (39.5%)">
+          <rect x="6" y="14" width="208" height="8" rx="4" fill="#E2E8F0"/>
+          <rect x="6" y="14" width="79.4" height="8" rx="4" fill="#047857" opacity="0.38"/>
+          <circle cx="85.4" cy="18" r="6.5" fill="#047857" stroke="#FFFFFF" stroke-width="2"/>
+          <text x="6" y="39" font-size="11.5" fill="#475569">저 $55.79</text>
+          <text x="214" y="39" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="end">고 $119.47</text>
+        </svg>
+        <div class="kpi-note">−1.03% · 고점(3/9) 대비 −33.0%<span class="kpi-pct-tag">38.2%</span></div>
+      </div>
+    </div>
+
+    <!-- 10. Brent Crude: Low 58.75 | Cur 90.80 | High 126.41 | 47.4% | cx=104.5, w=98.5 -->
+    <div class="kpi-card">
+      <svg class="kpi-bg-chart" viewBox="0 0 220 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="sg29-brent" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#047857" stop-opacity="0.16"/><stop offset="100%" stop-color="#047857" stop-opacity="0.01"/></linearGradient></defs><polygon points="10.0,140 10.0,50.2 24.3,45.3 38.6,51.2 52.9,48.5 67.1,79.0 81.4,78.9 95.7,88.0 110.0,71.1 124.3,51.5 138.6,49.4 152.9,57.5 167.1,42.0 181.4,58.3 195.7,59.6 210.0,49.2 210.0,140" fill="url(#sg29-brent)"/><polyline points="10.0,50.2 24.3,45.3 38.6,51.2 52.9,48.5 67.1,79.0 81.4,78.9 95.7,88.0 110.0,71.1 124.3,51.5 138.6,49.4 152.9,57.5 167.1,42.0 181.4,58.3 195.7,59.6 210.0,49.2" fill="none" stroke="#047857" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" opacity="0.34"/><circle cx="167.1" cy="42.0" r="2.8" fill="#047857" opacity="0.78"/><text x="167.1" y="37.0" text-anchor="middle" font-size="9.5" font-weight="800" fill="#047857" opacity="0.88">고 $91.34</text><circle cx="95.7" cy="88.0" r="2.8" fill="#475569" opacity="0.78"/><text x="95.7" y="99.0" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569" opacity="0.88">저 $83.17</text></svg>
+      <div>
+        <div class="kpi-top">
+          <div><div class="kpi-name">브렌트유 선물</div><div class="kpi-sub">12/29 오전</div></div>
+          <span class="kpi-chg up">▼ −$0.73</span>
+        </div>
+        <div class="kpi-val">$90.07</div>
+      </div>
+      <div class="kpi-gauge-wrap">
+        <svg viewBox="0 0 220 44" aria-label="브렌트유 52주 게이지 (47.4%)">
+          <rect x="6" y="14" width="208" height="8" rx="4" fill="#E2E8F0"/>
+          <rect x="6" y="14" width="96.3" height="8" rx="4" fill="#D97706" opacity="0.42"/>
+          <circle cx="102.3" cy="18" r="6.5" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
+          <text x="6" y="39" font-size="11.5" fill="#475569">저 $58.75</text>
+          <text x="214" y="39" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="end">선물 $126.41</text>
+        </svg>
+        <div class="kpi-note">−0.80% · 현물 $138.21(4/7)<span class="kpi-pct-tag">46.3%</span></div>
+      </div>
+    </div>
+
+  </div>
+
+
+
+  <!-- DXY VISUAL 2-COL MEANING CARD -->
+  <div class="dxy-split" aria-label="달러지수 DXY 트래킹 의미">
+    <div class="dxy-box strong">
+      <div class="dxy-head">▲ 강달러 (DXY 상승 · 현재 106.41 고점권)</div>
+      <div class="dxy-pills">
+        <span class="d-pill">원/달러 <strong>▲ 상승 압력</strong></span>
+        <span class="d-pill">KOSPI·신흥국 <strong>▼ 외인 이탈</strong></span>
+        <span class="d-pill">유가·원자재 <strong>▼ 하락 압력</strong></span>
+        <span class="d-pill">글로벌 유동성 <strong>▼ 긴축 신호</strong></span>
+        <span class="d-pill">美 빅테크 해외매출 <strong>▼ 환산 축소</strong></span>
+      </div>
+    </div>
+    <div class="dxy-box weak">
+      <div class="dxy-head">▼ 약달러 (DXY 하락 · 위험선호 회복 조건)</div>
+      <div class="dxy-pills">
+        <span class="d-pill">원/달러 <strong>▼ 안정·하락</strong></span>
+        <span class="d-pill">KOSPI·신흥국 <strong>▲ 외인 유입</strong></span>
+        <span class="d-pill">유가·원자재 <strong>▲ 가격 지지</strong></span>
+        <span class="d-pill">글로벌 유동성 <strong>▲ 숨통 트임</strong></span>
+        <span class="d-pill">美 빅테크 해외매출 <strong>▲ 환산 우호</strong></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 1: MACRO -> SECTOR TRANSMISSION SVG MAP -->
+<section class="section-block" aria-label="매크로에서 섹터 전이 맵">
+  <div class="sec-title-bar">
+    <h2>1. 매크로 → 섹터 전이 맵</h2>
+    <span class="sec-hint">스크롤 없이 한눈에 보는 Tailwind(+) vs Headwind(−) 경로</span>
+  </div>
+  <div class="panel panel-compact">
+    <div class="svg-fit">
+      <svg viewBox="0 0 1000 264" role="img" aria-label="매크로 드라이버에서 채널 및 섹터로 이어지는 전이 다이어그램">
+        <defs>
+          <marker id="ar-neg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1L10 5L0 9z" fill="#B91C1C"/>
+          </marker>
+          <marker id="ar-pos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1L10 5L0 9z" fill="#047857"/>
+          </marker>
+          <marker id="ar-neu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1L10 5L0 9z" fill="#475569"/>
+          </marker>
+        </defs>
+
+        <!-- Column Headers -->
+        <text x="135" y="16" text-anchor="middle" font-size="12.5" font-weight="800" fill="#475569">매크로 드라이버</text>
+        <text x="490" y="16" text-anchor="middle" font-size="12.5" font-weight="800" fill="#475569">재무 전이 채널</text>
+        <text x="845" y="16" text-anchor="middle" font-size="12.5" font-weight="800" fill="#475569">섹터 · 자산군 (Tailwind / Headwind)</text>
+        <line x1="12" y1="23" x2="988" y2="23" stroke="#E2E8F0"/>
+
+        <!-- Arrows: Left -> Middle -->
+        <path d="M262 50 C320 50 325 212 382 212" fill="none" stroke="#B91C1C" stroke-width="1.8" marker-end="url(#ar-neg)"/>
+        <path d="M262 96 C315 96 325 220 382 220" fill="none" stroke="#B91C1C" stroke-width="1.5" marker-end="url(#ar-neg)"/>
+        <path d="M262 142 C320 142 325 138 382 138" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#ar-neu)"/>
+        <path d="M262 188 C320 188 325 148 382 148" fill="none" stroke="#047857" stroke-width="1.8" marker-end="url(#ar-pos)"/>
+        <path d="M262 234 C315 234 322 64 382 64" fill="none" stroke="#B91C1C" stroke-width="1.8" marker-end="url(#ar-neg)"/>
+
+        <!-- Arrows: Middle -> Right -->
+        <path d="M598 58 C646 58 650 48 696 48" fill="none" stroke="#B91C1C" stroke-width="1.8" marker-end="url(#ar-neg)"/>
+        <path d="M598 70 C646 70 650 124 696 124" fill="none" stroke="#047857" stroke-width="1.6" marker-end="url(#ar-pos)"/>
+        <path d="M598 136 C646 136 650 86 696 86" fill="none" stroke="#047857" stroke-width="1.6" marker-end="url(#ar-pos)"/>
+        <path d="M598 144 C646 144 650 162 696 162" fill="none" stroke="#047857" stroke-width="1.6" marker-end="url(#ar-pos)"/>
+        <path d="M598 152 C646 152 650 200 696 200" fill="none" stroke="#475569" stroke-width="1.4" marker-end="url(#ar-neu)"/>
+        <path d="M598 212 C646 212 650 92 696 92" fill="none" stroke="#047857" stroke-width="1.5" marker-end="url(#ar-pos)"/>
+        <path d="M598 220 C646 220 650 238 696 238" fill="none" stroke="#B91C1C" stroke-width="1.8" marker-end="url(#ar-neg)"/>
+
+        <!-- Left Macro Nodes (h=38, gap=8) -->
+        <g>
+          <rect x="12" y="31" width="248" height="38" rx="6" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.2"/>
+          <text x="24" y="47" font-size="12" font-weight="800" fill="#991B1B">− 금리 · 연준 긴축</text>
+          <text x="24" y="62" font-size="10.8" fill="#334155">Fed 4.00~4.25% · 10Y 5.04%</text>
+        </g>
+        <g>
+          <rect x="12" y="77" width="248" height="38" rx="6" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.2"/>
+          <text x="24" y="93" font-size="12" font-weight="800" fill="#991B1B">− 인플레 · 과열 소비</text>
+          <text x="24" y="108" font-size="10.8" fill="#334155">근원 PCE 3.4% · GDP 4.3%</text>
+        </g>
+        <g>
+          <rect x="12" y="123" width="248" height="38" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>
+          <text x="24" y="139" font-size="12" font-weight="800" fill="#0C3B66">± 환율 (고점권 강달러)</text>
+          <text x="24" y="154" font-size="10.8" fill="#334155">DXY 106.41 · 원/달러 1,334원</text>
+        </g>
+        <g>
+          <rect x="12" y="169" width="248" height="38" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.2"/>
+          <text x="24" y="185" font-size="12" font-weight="800" fill="#065F46">+ 유가 단기 진정</text>
+          <text x="24" y="200" font-size="10.8" fill="#334155">WTI $80.10 · 브렌트 $90.07</text>
+        </g>
+        <g>
+          <rect x="12" y="215" width="248" height="38" rx="6" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.2"/>
+          <text x="24" y="231" font-size="12" font-weight="800" fill="#92400E">± 휴전 연장 vs 반도체법</text>
+          <text x="24" y="246" font-size="10.8" fill="#334155">S.6088 무서명 1/1 발효 확정</text>
+        </g>
+
+        <!-- Middle Channels (h=54) -->
+        <g>
+          <rect x="384" y="37" width="212" height="54" rx="8" fill="#FFFFFF" stroke="#0F4C81" stroke-width="1.8"/>
+          <text x="490" y="60" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0C3B66">매출 (Revenue)</text>
+          <text x="490" y="78" text-anchor="middle" font-size="11" fill="#475569">수출규제 · 관세유예 주문</text>
+        </g>
+        <g>
+          <rect x="384" y="116" width="212" height="54" rx="8" fill="#FFFFFF" stroke="#0F4C81" stroke-width="1.8"/>
+          <text x="490" y="139" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0C3B66">마진 (Margin)</text>
+          <text x="490" y="157" text-anchor="middle" font-size="11" fill="#475569">유가 · 희토류 · 조달금리</text>
+        </g>
+        <g>
+          <rect x="384" y="191" width="212" height="54" rx="8" fill="#FFFFFF" stroke="#0F4C81" stroke-width="1.8"/>
+          <text x="490" y="214" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0C3B66">할인율 · 밸류에이션</text>
+          <text x="490" y="232" text-anchor="middle" font-size="11" fill="#475569">장기금리 5% 멀티플 압축</text>
+        </g>
+
+        <!-- Right Sectors (h=31, gap=7) -->
+        <g>
+          <rect x="698" y="32" width="290" height="31" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.2"/>
+          <text x="710" y="52" font-size="12" font-weight="800" fill="#991B1B">− 부담 · 반도체 / AI 인프라</text>
+          <text x="976" y="52" text-anchor="end" font-size="11" font-weight="700" fill="#B91C1C">SOX −4.3%/주</text>
+        </g>
+        <g>
+          <rect x="698" y="70" width="290" height="31" rx="6" fill="#ECFDF5" stroke="#047857" stroke-width="1.2"/>
+          <text x="710" y="90" font-size="12" font-weight="800" fill="#065F46">+ 우호 · 금융 (은행 · 보험)</text>
+          <text x="976" y="90" text-anchor="end" font-size="11" font-weight="700" fill="#047857">XLF +1.04%</text>
+        </g>
+        <g>
+          <rect x="698" y="108" width="290" height="31" rx="6" fill="#ECFDF5" stroke="#047857" stroke-width="1.2"/>
+          <text x="710" y="128" font-size="12" font-weight="800" fill="#065F46">+ 우호 · 산업재 / 자동차·EV</text>
+          <text x="976" y="128" text-anchor="end" font-size="11" font-weight="700" fill="#047857">휴전 수혜</text>
+        </g>
+        <g>
+          <rect x="698" y="146" width="290" height="31" rx="6" fill="#ECFDF5" stroke="#047857" stroke-width="1.2"/>
+          <text x="710" y="166" font-size="12" font-weight="800" fill="#065F46">+ 방어 · 필수소비 / 헬스케어</text>
+          <text x="976" y="166" text-anchor="end" font-size="11" font-weight="700" fill="#047857">YTD +17~18%</text>
+        </g>
+        <g>
+          <rect x="698" y="184" width="290" height="31" rx="6" fill="#F8FAFC" stroke="#64748B" stroke-width="1.2"/>
+          <text x="710" y="204" font-size="12" font-weight="800" fill="#1E293B">± 혼조 · 에너지 (원유 · 정유)</text>
+          <text x="976" y="204" text-anchor="end" font-size="11" font-weight="700" fill="#475569">YTD +38.9%</text>
+        </g>
+        <g>
+          <rect x="698" y="222" width="290" height="31" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.2"/>
+          <text x="710" y="242" font-size="12" font-weight="800" fill="#991B1B">− 차별화 · 빅테크 / 소프트웨어</text>
+          <text x="976" y="242" text-anchor="end" font-size="11" font-weight="700" fill="#B91C1C">XLK +0.45%</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- MODULE 2: NEWS VS PRICE REACTION DIVERGENCE (2-CHART SIDE BY SIDE) -->
+<section class="section-block" aria-label="뉴스 대비 가격 반응 괴리 차트">
+  <div class="sec-title-bar">
+    <h2>2. 뉴스 vs 시장 가격 반응 괴리 체크</h2>
+    <span class="sec-hint">지수 반등 속 반도체 이탈 · 11개 섹터 일간 흐름 한눈에</span>
+  </div>
+
+  <div class="charts-2col-fit">
+    <!-- Left Chart: Weekly Divergence -->
+    <div class="panel">
+      <div class="panel-title">주간 등락률: 지수 반등 vs 반도체 이탈 (%)</div>
+      <div class="svg-fit">
+        <svg viewBox="0 0 460 206" role="img" aria-label="주간 주요 지수 및 반도체 지수 수익률 괴리 막대그래프">
+          <!-- Baseline 0% at x=276; scale: 1% = 34px -->
+          <line x1="276" y1="14" x2="276" y2="180" stroke="#0F172A" stroke-width="1.4"/>
+          <line x1="140" y1="14" x2="140" y2="180" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+          <line x1="208" y1="14" x2="208" y2="180" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+          <line x1="344" y1="14" x2="344" y2="180" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+          <text x="140" y="198" font-size="11.5" fill="#475569" text-anchor="middle">−4%</text>
+          <text x="208" y="198" font-size="11.5" fill="#475569" text-anchor="middle">−2%</text>
+          <text x="276" y="198" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="middle">0%</text>
+          <text x="344" y="198" font-size="11.5" fill="#475569" text-anchor="middle">+2%</text>
+
+          <text x="102" y="37" font-size="12" font-weight="700" fill="#0F172A" text-anchor="end">다우존스</text>
+          <rect x="276" y="22" width="66" height="22" rx="3" fill="#047857"/>
+          <text x="348" y="37" font-size="12" font-weight="800" fill="#047857">+1.95%</text>
+
+          <text x="102" y="69" font-size="12" font-weight="700" fill="#0F172A" text-anchor="end">S&amp;P 500</text>
+          <rect x="276" y="54" width="61" height="22" rx="3" fill="#047857"/>
+          <text x="343" y="69" font-size="12" font-weight="800" fill="#047857">+1.78%</text>
+
+          <text x="102" y="101" font-size="12" font-weight="700" fill="#0F172A" text-anchor="end">나스닥</text>
+          <rect x="276" y="86" width="41" height="22" rx="3" fill="#0F766E"/>
+          <text x="323" y="101" font-size="12" font-weight="800" fill="#0F766E">+1.20%</text>
+
+          <text x="102" y="133" font-size="12" fill="#1E293B" text-anchor="end">러셀 2000</text>
+          <rect x="276" y="118" width="17" height="22" rx="3" fill="#64748B"/>
+          <text x="299" y="133" font-size="12" font-weight="700" fill="#475569">+0.50%</text>
+
+          <text x="102" y="165" font-size="12" font-weight="800" fill="#B91C1C" text-anchor="end">SOX 반도체</text>
+          <rect x="130" y="150" width="146" height="22" rx="3" fill="#B91C1C"/>
+          <text x="122" y="165" font-size="12" font-weight="800" fill="#B91C1C" text-anchor="end">−4.29%</text>
+        </svg>
+      </div>
+      <div class="chart-cap">S&amp;P 500 vs SOX 주간 격차 <strong>6.07%p</strong> — 무역휴전·수출통제 상반 반영.</div>
+    </div>
+
+    <!-- Right Chart: S&P 500 11 Sector ETFs (12/24) -->
+    <div class="panel">
+      <div class="panel-title">S&amp;P 500 11개 섹터 ETF 일간 수익률 (12/24)</div>
+      <div class="svg-fit">
+        <svg viewBox="0 0 510 206" role="img" aria-label="11개 섹터 ETF 일간 수익률 막대그래프">
+          <!-- Baseline 0% at x=142; scale 1% = 230px -->
+          <line x1="142" y1="8" x2="142" y2="186" stroke="#0F172A" stroke-width="1.2"/>
+          <!-- SPY +0.79% => 142 + 182 = 324 -->
+          <line x1="324" y1="8" x2="324" y2="186" stroke="#0F4C81" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <text x="324" y="201" font-size="11.5" font-weight="800" fill="#0C3B66" text-anchor="middle">SPY +0.79%</text>
+
+          <text x="134" y="21" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="end">통신 (XLC)</text>
+          <rect x="142" y="11" width="278" height="12" rx="2" fill="#047857"/>
+          <text x="426" y="21" font-size="11.5" font-weight="700" fill="#047857">+1.21%</text>
+
+          <text x="134" y="37" font-size="11.5" fill="#1E293B" text-anchor="end">부동산 (XLRE)</text>
+          <rect x="142" y="27" width="274" height="12" rx="2" fill="#0F766E"/>
+          <text x="422" y="37" font-size="11.5" fill="#0F172A">+1.19%</text>
+
+          <text x="134" y="53" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="end">금융 (XLF)</text>
+          <rect x="142" y="43" width="239" height="12" rx="2" fill="#047857"/>
+          <text x="387" y="53" font-size="11.5" font-weight="700" fill="#047857">+1.04%</text>
+
+          <text x="134" y="69" font-size="11.5" fill="#1E293B" text-anchor="end">헬스케어 (XLV)</text>
+          <rect x="142" y="59" width="221" height="12" rx="2" fill="#0F766E"/>
+          <text x="369" y="69" font-size="11.5" fill="#0F172A">+0.96%</text>
+
+          <text x="134" y="85" font-size="11.5" fill="#1E293B" text-anchor="end">에너지 (XLE)</text>
+          <rect x="142" y="75" width="202" height="12" rx="2" fill="#0F766E"/>
+          <text x="350" y="85" font-size="11.5" fill="#0F172A">+0.88%</text>
+
+          <text x="134" y="101" font-size="11.5" fill="#1E293B" text-anchor="end">소재 (XLB)</text>
+          <rect x="142" y="91" width="196" height="12" rx="2" fill="#475569"/>
+          <text x="344" y="101" font-size="11.5" fill="#0F172A">+0.85%</text>
+
+          <text x="134" y="117" font-size="11.5" fill="#1E293B" text-anchor="end">유틸리티 (XLU)</text>
+          <rect x="142" y="107" width="179" height="12" rx="2" fill="#64748B"/>
+          <text x="327" y="117" font-size="11.5" fill="#0F172A">+0.78%</text>
+
+          <text x="134" y="133" font-size="11.5" fill="#1E293B" text-anchor="end">필수소비 (XLP)</text>
+          <rect x="142" y="123" width="166" height="12" rx="2" fill="#64748B"/>
+          <text x="314" y="133" font-size="11.5" fill="#0F172A">+0.72%</text>
+
+          <text x="134" y="149" font-size="11.5" fill="#1E293B" text-anchor="end">산업재 (XLI)</text>
+          <rect x="142" y="139" width="150" height="12" rx="2" fill="#64748B"/>
+          <text x="298" y="149" font-size="11.5" fill="#0F172A">+0.65%</text>
+
+          <text x="134" y="165" font-size="11.5" fill="#1E293B" text-anchor="end">임의소비 (XLY)</text>
+          <rect x="142" y="155" width="120" height="12" rx="2" fill="#94A3B8"/>
+          <text x="268" y="165" font-size="11.5" fill="#0F172A">+0.52%</text>
+
+          <text x="134" y="181" font-size="11.5" font-weight="800" fill="#B91C1C" text-anchor="end">IT · 기술 (XLK)</text>
+          <rect x="142" y="171" width="104" height="12" rx="2" fill="#B91C1C"/>
+          <text x="252" y="181" font-size="11.5" font-weight="800" fill="#B91C1C">+0.45%</text>
+        </svg>
+      </div>
+      <div class="chart-cap">연간(YTD) 선두: <strong>에너지 +38.9%</strong> · 필수소비 +18.0% · 헬스케어 +17%대.</div>
+    </div>
+  </div>
+
+  <!-- 4 Compact Divergence Callout Pills -->
+  <div class="div-pills-fit">
+    <div class="div-item up-b"><strong>악재 내성 (S&amp;P 500)</strong>PCE 3.4%에도 438개 상승. 휴전 연장이 압도.</div>
+    <div class="div-item dn-b"><strong>반전 반등 (SOX)</strong>나스닥 −0.38% 속 +0.84%·장비주 주도.</div>
+    <div class="div-item warn-b"><strong>배당락 내성 (KOSPI)</strong>美 쿠바 공습에도 5,222.08(+1.61%) 반등.</div>
+    <div class="div-item up-b"><strong>프리미엄 축소 (WTI)</strong>탱커 긴장에도 $81 하회·고점 대비 −32.3%.</div>
+  </div>
+</section>
+
+<!-- MODULE 3: BULL VS BEAR SCORECARD & 3 QUESTIONS -->
+<section class="section-block" aria-label="강세 대 약세 스코어카드 및 고민 질문">
+  <div class="sec-title-bar">
+    <h2>3. 강세 vs 약세 시각 스코어카드 &amp; 핵심 질문</h2>
+    <span class="sec-hint">매수·매도 의견 없는 균형 점검</span>
+  </div>
+
+  <div class="bb-grid">
+    <div class="bb-card bull">
+      <div class="bb-head"><span>▲ 강세 논리 (Bull)</span><span class="bb-score">지지 축 4개</span></div>
+      <div class="bb-items">
+        <div class="bb-row"><span class="bb-ico">+</span><div><strong>실물·수출 방패:</strong> 美 3Q GDP 4.3% · 韓 12/1~20 반도체 수출 <strong>+237.3% YoY</strong></div></div>
+        <div class="bb-row"><span class="bb-ico">+</span><div><strong>상승폭 확산:</strong> 12/24 S&amp;P 438/60 상승, 동일가중 선방</div></div>
+        <div class="bb-row"><span class="bb-ico">+</span><div><strong>관세 충돌 유예:</strong> 미·중 무역휴전 <strong>2027.07.10까지 연장</strong></div></div>
+        <div class="bb-row"><span class="bb-ico">+</span><div><strong>에너지 원가 완화:</strong> WTI $80.27(−0.81%) · 브렌트 $90.04</div></div>
+      </div>
+    </div>
+
+    <div class="bb-card bear">
+      <div class="bb-head"><span>▼ 약세 논리 (Bear)</span><span class="bb-score">경계 축 4개</span></div>
+      <div class="bb-items">
+        <div class="bb-row"><span class="bb-ico">−</span><div><strong>할인율 5%대:</strong> 근원 PCE 3.4% → 1월 인상 확률 82.7~85%</div></div>
+        <div class="bb-row"><span class="bb-ico">−</span><div><strong>반도체 공급망:</strong> S.6088 무서명 1/1 발효 · 中 희토류 보복 경계</div></div>
+        <div class="bb-row"><span class="bb-ico">−</span><div><strong>얇은 수급:</strong> 연말 거래량 56% · 韓 외국인 재매도(−3,930억)</div></div>
+        <div class="bb-row"><span class="bb-ico">−</span><div><strong>브렌트 프리미엄:</strong> $90.04 등락 · 이란 경제압박·탱커 긴장</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-grid">
+    <div class="q-tile">
+      <div class="q-num">QUESTION 01 · 일시적 vs 구조적</div>
+      <div class="q-title">산타 랠리인가, 순환매인가?</div>
+      <div class="q-desc">저거래량 속 11개 섹터 반등은 연말 숏커버일까요, 가치·방어주로의 구조적 이동일까요?</div>
+    </div>
+    <div class="q-tile">
+      <div class="q-num">QUESTION 02 · 할인율 vs 이익</div>
+      <div class="q-title">5% 금리를 실적 성장이 이길까?</div>
+      <div class="q-desc">반도체·AI 실적 속도가 높아진 할인율과 수출통제 불확실성을 상쇄할 수 있나요?</div>
+    </div>
+    <div class="q-tile">
+      <div class="q-num">QUESTION 03 · 韓·美 디커플링</div>
+      <div class="q-title">사상 최대 수출에도 외인은 왜?</div>
+      <div class="q-desc">코스피 외국인 매도는 강달러·미 금리 탓일까요, 대중 반도체 규제 노출 때문일까요?</div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 4: D-DAY VISUAL TIMELINE CARDS -->
+<section class="section-block" aria-label="D-Day 이벤트 및 트리거 캘린더">
+  <div class="sec-title-bar">
+    <h2>4. D-Day 이벤트 · 트리거 캘린더</h2>
+    <span class="sec-hint">2026.12.28 ~ 2027.01.04 (KST 기준) · 예상치 및 호재/주의 방향</span>
+  </div>
+
+  <div class="cal-grid">
+
+    <div class="cal-card">
+      <div class="cal-head"><span class="d-badge">D-1</span><span class="cal-date">12/28 (월) 08:50</span></div>
+      <div class="cal-name">BOJ 주요 의견 (완료)</div>
+      <div class="cal-cons">기준: 이전 금리 <strong>1.50%</strong> (일 산업생산 동시)</div>
+      <div class="cal-dir">
+        <span class="dir-good">▲ 호재: 인상 신중론 → 엔캐리 우려 완화</span>
+        <span class="dir-bad">▼ 주의: 조기 인상 시사 → 유동성 긴장</span>
+      </div>
+    </div>
+
+    <div class="cal-card">
+      <div class="cal-head"><span class="d-badge">D-1</span><span class="cal-date">12/28 (월) 22:30</span></div>
+      <div class="cal-name">완료: 5Y 입찰 4.888% / 무역적자 +8.7%</div>
+      <div class="cal-cons">예상치: <strong>추가 확인 필요</strong> (韓 배당 매수 마감)</div>
+      <div class="cal-dir">
+        <span class="dir-good">▲ 호재: 입찰 수요 양호 → 10Y 5% 안정</span>
+        <span class="dir-bad">▼ 주의: 입찰 부진 → 장기금리 급등</span>
+      </div>
+    </div>
+
+    <div class="cal-card">
+      <div class="cal-head"><span class="d-badge">D-2</span><span class="cal-date">12/29 (화) 23:00</span></div>
+      <div class="cal-name">美 10월 케이스-실러 주택가격</div>
+      <div class="cal-cons">예상: <strong>YoY +2.4%</strong> (이전 +2.6% · 韓 배당락)</div>
+      <div class="cal-dir">
+        <span class="dir-good">▲ 호재: 둔화 확인 → 주거비 물가 완화</span>
+        <span class="dir-bad">▼ 주의: 예상 상회 → 매파 연준 강화</span>
+      </div>
+    </div>
+
+    <div class="cal-card">
+      <div class="cal-head"><span class="d-badge">D-3</span><span class="cal-date">12/30 (수) 23:45</span></div>
+      <div class="cal-name">美 12월 시카고 PMI</div>
+      <div class="cal-cons">예상: <strong>55.3 ~ 56.1</strong> (이전 57.4 · 韓 폐장일)</div>
+      <div class="cal-dir">
+        <span class="dir-good">▲ 호재: 50+ 확장·과열 진정 → 연착륙</span>
+        <span class="dir-bad">▼ 주의: 50 하회 급락 → 침체 우려</span>
+      </div>
+    </div>
+
+    <div class="cal-card hot">
+      <div class="cal-head"><span class="d-badge">D-4 ★</span><span class="cal-date">12/31 (목) 04:00</span></div>
+      <div class="cal-name">美 12월 FOMC 의사록 공개</div>
+      <div class="cal-cons">기준: 점도표 <strong>2027년 2회 인상</strong> 시사</div>
+      <div class="cal-dir">
+        <span class="dir-good">▲ 호재: 1월 동결(스킵) 가능성 언급</span>
+        <span class="dir-bad">▼ 주의: 3회 인상 공감대 → 할인율 급등</span>
+      </div>
+    </div>
+
+    <div class="cal-card hot">
+      <div class="cal-head"><span class="d-badge">D-4 ★</span><span class="cal-date">12/31 (목) 08:00</span></div>
+      <div class="cal-name">한국 12월 · 연간 CPI</div>
+      <div class="cal-cons">예상치: <strong>추가 확인 필요</strong> (이전 +2.7%, 근원 +2.9%)</div>
+      <div class="cal-dir">
+        <span class="dir-good">▲ 호재: 2.7% 이하 둔화 → 한은 압력 완화</span>
+        <span class="dir-bad">▼ 주의: 반등 → 2027년 3.50% 인상 우려</span>
+      </div>
+    </div>
+
+    <div class="cal-card hot">
+      <div class="cal-head"><span class="d-badge">D-4 ★</span><span class="cal-date">12/31 (목) 10:30</span></div>
+      <div class="cal-name">중국 12월 국가통계국 PMI</div>
+      <div class="cal-cons">예상: <strong>49.3 ~ 50.2</strong> (이전 49.4)</div>
+      <div class="cal-dir">
+        <span class="dir-good">▲ 호재: 50.0 이상 확장 회복 → 수출 우호</span>
+        <span class="dir-bad">▼ 주의: 49.3 이하 위축 → 수요 부진</span>
+      </div>
+    </div>
+
+    <div class="cal-card">
+      <div class="cal-head"><span class="d-badge">D-4</span><span class="cal-date">12/31 (목) 22:30</span></div>
+      <div class="cal-name">美 주간 신규 실업수당</div>
+      <div class="cal-cons">예상: <strong>18.5 ~ 18.9만 건</strong> (이전 18.1만 건)</div>
+      <div class="cal-dir">
+        <span class="dir-good">▲ 호재: 완만한 정상화 → 고용 과열 진정</span>
+        <span class="dir-bad">▼ 주의: 18만 미만 지속 → 긴축 명분 강화</span>
+      </div>
+    </div>
+
+    <div class="cal-card hot">
+      <div class="cal-head"><span class="d-badge">D-5 ★</span><span class="cal-date">01/01 (금) 오전</span></div>
+      <div class="cal-name">한국 12월 · 연간 수출입</div>
+      <div class="cal-cons">예상치: <strong>추가 확인 필요</strong> (11월 $1,216억)</div>
+      <div class="cal-dir">
+        <span class="dir-good">▲ 호재: 반도체 호조·$1.1조+ → 1/4 코스피</span>
+        <span class="dir-bad">▼ 주의: 급둔화 → 연초 차익실현 빌미</span>
+      </div>
+    </div>
+
+    <div class="cal-card">
+      <div class="cal-head"><span class="d-badge">D-8</span><span class="cal-date">01/04 (월) 10:00</span></div>
+      <div class="cal-name">2027년 국내 증시 개장</div>
+      <div class="cal-cons">파생 09:45 · NXT 프리마켓 미운영</div>
+      <div class="cal-dir">
+        <span class="dir-neu">● 체크: 연초 기관 집행 · 외인 순매수 전환</span>
+      </div>
+    </div>
+
+    <div class="cal-card" style="grid-column: span 2;">
+      <div class="cal-head"><span class="d-badge" style="background:#FFFBEB;color:#92400E;">상시</span><span class="cal-date">수시 모니터링</span></div>
+      <div class="cal-name">美 대통령 「2026 수출통제현대화법」 서명 여부 &amp; 호르무즈 유조선 통항</div>
+      <div class="cal-cons">일정: 서명·발효 시한 미확정 · 중동 해협 기뢰 피격 주장 독립 검증 대기</div>
+      <div class="cal-dir">
+        <span class="dir-good">▲ 호재: 거부권·유예 또는 해협 긴장 완화 → 반도체 안도 · 유가 안정</span>
+        <span class="dir-bad">▼ 주의: 즉시 서명·희토류 보복 또는 통항 차질 → 공급망·유가 급등</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SOURCES -->
+<footer class="sources-card" aria-label="출처">
+  <h3>출처 및 데이터 기준</h3>
+  <ol class="sources-list">
+    <li><a href="https://english.news.cn/northamerica/20261225/cb015efbc345439e9036130b918afef8/c.html" target="_blank" rel="noopener noreferrer">Xinhua (US Indices)</a></li>
+    <li><a href="https://kalkine.com/news/general-news/why-did-the-sp-500-rise-071-to-743093-in-the-christmas-eve-half-day-session" target="_blank" rel="noopener noreferrer">Kalkine (Volume/Breadth)</a></li>
+    <li><a href="https://www.yna.co.kr/view/AKR20261224123251008" target="_blank" rel="noopener noreferrer">연합뉴스 (KOSPI/환율)</a></li>
+                <li><a href="https://www.nasdaq.com/articles/stock-market-today-dec-28-stocks-slip-tensions-cuba-and-new-ai-chip-export-curbs-weigh" target="_blank" rel="noopener noreferrer">Nasdaq (12/28 美 마감·쿠바)</a></li>
+    <li><a href="https://www.kvue.com/article/syndication/associatedpress/how-major-us-stock-indexes-fared-monday-12282026/616-bf0364df-fbd1-4e0d-acad-fd63995496d4" target="_blank" rel="noopener noreferrer">AP (12/28 3대 지수)</a></li>
+    <li><a href="https://biz.chosun.com/stock/stock_general/2026/12/29/GYYGCZJTGUZTAZTEGNRDMZJUGE/" target="_blank" rel="noopener noreferrer">조선비즈 (12/29 배당락 시황)</a></li>
+    <li><a href="https://www.news1.kr/photos/8284195" target="_blank" rel="noopener noreferrer">뉴스1 (12/28 국내 마감)</a></li>
+    <li><a href="https://www.tradingview.com/news/macenews:108b62e03094b:0-us-treasury-5-year-note-auction-high-yield-4-888-bid-cover-ratio-at-2-26/" target="_blank" rel="noopener noreferrer">TradingView (5Y 입찰·무역적자)</a></li>
+    <li><a href="https://tradingeconomics.com/commodity/brent-crude-oil" target="_blank" rel="noopener noreferrer">Trading Economics (유가 12/29)</a></li>
+    <li><a href="https://www.yna.co.kr/view/AKR20261228032251008" target="_blank" rel="noopener noreferrer">연합뉴스 (12/28 코스피·코스닥)</a></li>
+    <li><a href="https://www.straitstimes.com/world/united-states/trump-says-he-wont-sign-chips-export-control-bill-but-it-can-become-law-without-him" target="_blank" rel="noopener noreferrer">Straits Times (S.6088 무서명 발효)</a></li>
+    <li><a href="https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china" target="_blank" rel="noopener noreferrer">Al Jazeera (반도체 수출통제)</a></li>
+    <li><a href="https://kfgo.com/2026/12/27/boj-debated-inflationary-impact-of-weak-yen-december-meeting-summary-shows/" target="_blank" rel="noopener noreferrer">KFGO/Reuters (BOJ 주요 의견)</a></li>
+    <li><a href="https://tradingeconomics.com/commodity/crude-oil" target="_blank" rel="noopener noreferrer">Trading Economics (WTI/Brent 12/28)</a></li>
+    <li><a href="https://tradingeconomics.com/united-states/currency" target="_blank" rel="noopener noreferrer">Trading Economics (DXY 12/28)</a></li>
+    <li><a href="https://news.einfomax.co.kr/news/articleView.html?idxno=4451453" target="_blank" rel="noopener noreferrer">연합인포맥스 (12/28 환율 레인지)</a></li>
+    <li><a href="https://www.investing.com/indices/kospi-historical-data" target="_blank" rel="noopener noreferrer">Investing.com (KOSPI 52W)</a></li>
+    <li><a href="https://www.investing.com/indices/us-spx-500-historical-data" target="_blank" rel="noopener noreferrer">Investing.com (S&amp;P 500 52W)</a></li>
+    <li><a href="https://www.investing.com/indices/nasdaq-composite-historical-data" target="_blank" rel="noopener noreferrer">Investing.com (Nasdaq 52W)</a></li>
+    <li><a href="https://www.investing.com/indices/phlx-semiconductor-historical-data" target="_blank" rel="noopener noreferrer">Investing.com (SOX 52W)</a></li>
+    <li><a href="https://www.investing.com/currencies/usd-krw-historical-data" target="_blank" rel="noopener noreferrer">Investing.com (USD/KRW 52W)</a></li>
+        <li><a href="https://www.investing.com/commodities/brent-oil-historical-data" target="_blank" rel="noopener noreferrer">Investing.com (Brent 15D)</a></li>
+    <li><a href="https://www.investing.com/commodities/crude-oil-historical-data" target="_blank" rel="noopener noreferrer">Investing.com (WTI 15D)</a></li>
+    <li><a href="https://www.investing.com/indices/usdollar-historical-data" target="_blank" rel="noopener noreferrer">Investing.com (DXY 15D)</a></li>
+    <li><a href="https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data" target="_blank" rel="noopener noreferrer">Investing.com (US10Y 15D)</a></li>
+    <li><a href="https://www.investing.com/indices/kosdaq-historical-data" target="_blank" rel="noopener noreferrer">Investing.com (KOSDAQ)</a></li>
+    <li><a href="https://historyofmarket.com/semi/performance/" target="_blank" rel="noopener noreferrer">History of Market (SOX)</a></li>
+    <li><a href="https://www.ssga.com/us/en/intermediary/resources/sector-tracker" target="_blank" rel="noopener noreferrer">State Street (Sectors)</a></li>
+    <li><a href="https://portfolio-terminal.com/markets/10-year-treasury-yield" target="_blank" rel="noopener noreferrer">Portfolio Terminal (10Y)</a></li>
+    <li><a href="https://portfolio-terminal.com/markets/us-dollar-index" target="_blank" rel="noopener noreferrer">Portfolio Terminal (DXY)</a></li>
+    <li><a href="https://energynow.com/2026/12/the-day-before-christmas-oil-prices-stabilize-in-christmas-eve-trading-after-sharp-selloff-as-middle-east-supply-risks-persist/" target="_blank" rel="noopener noreferrer">EnergyNow (WTI/Brent)</a></li>
+    <li><a href="https://www.forbes.com/advisor/investing/oil-prices-today/" target="_blank" rel="noopener noreferrer">Forbes (WTI 52W High)</a></li>
+    <li><a href="https://www.devere-group.com/oil-price/" target="_blank" rel="noopener noreferrer">deVere (Brent Highs)</a></li>
+    <li><a href="https://www.mufgresearch.com/rates/december-2026-fomc-recap/" target="_blank" rel="noopener noreferrer">MUFG (FOMC Recap)</a></li>
+    <li><a href="https://www.yna.co.kr/view/AKR20261223183551072" target="_blank" rel="noopener noreferrer">연합뉴스 (11월 PCE)</a></li>
+    <li><a href="https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&amp;menuNo=200643" target="_blank" rel="noopener noreferrer">한국은행 (기준금리)</a></li>
+    <li><a href="https://www.vlsi.kr/en/korea-exports-december-1-20-2026-flash-en/" target="_blank" rel="noopener noreferrer">VLSI Korea (수출 속보)</a></li>
+    <li><a href="https://admiralmarkets.com/analytics/traders-blog/us-home-prices-case-shiller-29-december-2026" target="_blank" rel="noopener noreferrer">Admiral (Case-Shiller)</a></li>
+    <li><a href="https://goldstocklive.com/post/gold-holds-at-3637-through-christmas-as-markets-pause-before-the-fed-minutes-evening-outlook-december-25-2026" target="_blank" rel="noopener noreferrer">GoldStockLive (Chicago PMI)</a></li>
+    <li><a href="https://admiralmarkets.com/analytics/traders-blog/us-jobless-claims-31-december-2026" target="_blank" rel="noopener noreferrer">Admiral (Jobless Claims)</a></li>
+    <li><a href="https://www.theconnectmoney.com/ko-kr/articles/4839" target="_blank" rel="noopener noreferrer">더커넥트머니 (캘린더)</a></li>
+    <li><a href="https://www.yna.co.kr/view/AKR20261217068000008" target="_blank" rel="noopener noreferrer">연합뉴스 (폐장/개장)</a></li>
+  </ol>
+</footer>
+<div class="footer-note">본 리포트는 매일 오전 8:00 KST 정기 발행 검토용 비주얼 대시보드 샘플이며, 특정 종목 매수·매도 권유가 아닙니다.</div>
+
+</body>
+</html>

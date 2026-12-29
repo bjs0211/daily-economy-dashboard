@@ -2,11 +2,16 @@
   "use strict";
 
   const DATA_URL = "./data/latest.json";
+  const REPORTS_INDEX_URL = "./reports/index.json";
   const THEME_STORAGE_KEY = "daily-economy-theme";
 
   const state = {
     data: null,
     activeId: "kospi",
+    activeTab: "live",
+    reports: [],
+    selectedReportFile: "",
+    reportsLoaded: false,
   };
 
   // DOM 요소 캐시
@@ -37,6 +42,18 @@
     termPopoverTitle: document.getElementById("termPopoverTitle"),
     termPopoverBody: document.getElementById("termPopoverBody"),
     termPopoverClose: document.getElementById("termPopoverClose"),
+    tabLive: document.getElementById("tabLive"),
+    tabBriefing: document.getElementById("tabBriefing"),
+    panelLive: document.getElementById("panelLive"),
+    panelBriefing: document.getElementById("panelBriefing"),
+    reportSelect: document.getElementById("reportSelect"),
+    reportCountBadge: document.getElementById("reportCountBadge"),
+    reportOpenNew: document.getElementById("reportOpenNew"),
+    briefingTitle: document.getElementById("briefingTitle"),
+    briefingStatus: document.getElementById("briefingStatus"),
+    briefingEmpty: document.getElementById("briefingEmpty"),
+    briefingFrameWrap: document.getElementById("briefingFrameWrap"),
+    reportFrame: document.getElementById("reportFrame"),
   };
 
   /* -------------------- 숫자·형식 유틸 -------------------- */
@@ -483,11 +500,149 @@
     }
   }
 
+  /* -------------------- 상단 메인 탭 & 심층 브리핑 뷰어 -------------------- */
+  function encodeRelativePath(filePath) {
+    return `./${String(filePath || "")
+      .replace(/^\.?\//, "")
+      .split("/")
+      .map((seg) => encodeURIComponent(seg))
+      .join("/")}`;
+  }
+
+  function switchMainTab(tabName) {
+    const next = tabName === "briefing" ? "briefing" : "live";
+    state.activeTab = next;
+
+    const isLive = next === "live";
+    els.tabLive.classList.toggle("is-active", isLive);
+    els.tabLive.setAttribute("aria-selected", String(isLive));
+    els.tabBriefing.classList.toggle("is-active", !isLive);
+    els.tabBriefing.setAttribute("aria-selected", String(!isLive));
+
+    els.panelLive.hidden = !isLive;
+    els.panelBriefing.hidden = isLive;
+
+    if (!isLive && !state.reportsLoaded) {
+      loadReportsIndex(false);
+    }
+  }
+
+  function resizeReportFrame() {
+    try {
+      const doc = els.reportFrame.contentDocument || els.reportFrame.contentWindow?.document;
+      if (!doc || !doc.body) return;
+      const h = Math.max(
+        doc.documentElement?.scrollHeight || 0,
+        doc.body.scrollHeight || 0
+      );
+      if (h > 300) {
+        els.reportFrame.style.height = `${h + 24}px`;
+      }
+    } catch (_) {
+      // 동일 출처 접근 불가 시 기본 min-height 유지
+    }
+  }
+
+  function selectReport(file) {
+    const report = state.reports.find((r) => r.file === file) || state.reports[0];
+    if (!report) {
+      els.briefingEmpty.hidden = false;
+      els.briefingFrameWrap.hidden = true;
+      els.reportOpenNew.hidden = true;
+      els.briefingTitle.textContent = "심층 브리핑";
+      els.briefingStatus.textContent = "등록된 리포트가 없습니다.";
+      return;
+    }
+
+    state.selectedReportFile = report.file;
+    els.reportSelect.value = report.file;
+
+    const safeHref = encodeRelativePath(report.file);
+    els.briefingEmpty.hidden = true;
+    els.briefingFrameWrap.hidden = false;
+    els.reportOpenNew.hidden = false;
+    els.reportOpenNew.href = safeHref;
+
+    els.briefingTitle.textContent = report.title || `${report.label || report.date} 심층 브리핑`;
+    els.briefingStatus.textContent = `${report.label || report.date} 리포트`;
+
+    els.reportFrame.style.height = "";
+    els.reportFrame.src = `${safeHref}?t=${Date.now()}`;
+  }
+
+  async function loadReportsIndex(isManual = false) {
+    try {
+      const res = await fetch(`${REPORTS_INDEX_URL}?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      const list = Array.isArray(json.reports) ? json.reports : [];
+      state.reports = list;
+      state.reportsLoaded = true;
+
+      els.reportCountBadge.textContent = `총 ${list.length}건`;
+      els.reportSelect.innerHTML = "";
+
+      if (!list.length) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "등록된 리포트 없음";
+        els.reportSelect.appendChild(opt);
+        selectReport("");
+        return;
+      }
+
+      list.forEach((item) => {
+        const opt = document.createElement("option");
+        opt.value = item.file;
+        opt.textContent = item.label || item.date || item.file;
+        els.reportSelect.appendChild(opt);
+      });
+
+      const targetFile =
+        isManual && state.selectedReportFile && list.some((r) => r.file === state.selectedReportFile)
+          ? state.selectedReportFile
+          : list[0].file;
+      selectReport(targetFile);
+    } catch (err) {
+      els.reportCountBadge.textContent = "0건";
+      els.briefingEmpty.hidden = false;
+      els.briefingFrameWrap.hidden = true;
+      els.reportOpenNew.hidden = true;
+      els.briefingStatus.textContent = "리포트 목록(reports/index.json)을 불러오지 못했습니다.";
+      console.error("Failed to load reports index:", err);
+    }
+  }
+
+  function initMainTabs() {
+    els.tabLive.addEventListener("click", () => {
+      switchMainTab("live");
+      history.replaceState(null, "", "#live");
+    });
+    els.tabBriefing.addEventListener("click", () => {
+      switchMainTab("briefing");
+      history.replaceState(null, "", "#briefing");
+    });
+    els.reportSelect.addEventListener("change", (e) => {
+      selectReport(e.target.value);
+    });
+    els.reportFrame.addEventListener("load", resizeReportFrame);
+
+    if (window.location.hash === "#briefing") {
+      switchMainTab("briefing");
+    }
+  }
+
   /* -------------------- 초기화 -------------------- */
   function init() {
     initTheme();
     initTermPopover();
-    els.refreshBtn.addEventListener("click", () => loadData(true));
+    initMainTabs();
+    els.refreshBtn.addEventListener("click", () => {
+      loadData(true);
+      if (state.reportsLoaded || state.activeTab === "briefing") {
+        loadReportsIndex(true);
+      }
+    });
     loadData(false);
   }
 

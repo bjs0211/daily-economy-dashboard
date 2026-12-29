@@ -4,6 +4,11 @@ on:
   schedule:
     # 매일 아침 한국시간(KST) 오전 7:00 자동 실행 (UTC 기준 전날 22:00)
     - cron: "0 22 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - "reports/*.html"
   workflow_dispatch:
 
 permissions:
@@ -21,17 +26,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: 최신 경제 데이터 수집 (data/latest.json 갱신)
+      - name: 최신 경제 데이터 및 심층 브리핑 목록 갱신
         run: python scripts/update_data.py
 
       - name: 변경 사항이 있으면 자동 저장(커밋 & 푸시)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/latest.json
+          git add data/latest.json reports/index.json
           if git diff --cached --quiet; then
             echo "변경된 데이터가 없습니다."
           else
-            git commit -m "chore: update daily economy report data"
+            git commit -m "chore: update daily economy report data and briefing index"
             git push
           fi

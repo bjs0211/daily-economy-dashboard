@@ -210,6 +210,148 @@ body {
   flex-shrink: 0;
 }
 
+/* ---------- 상단 메인 탭 (실시간 지표 / 심층 브리핑) ---------- */
+.main-nav {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(136px, 1fr));
+  gap: 6px;
+  padding: 5px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 18px;
+}
+
+.main-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 9px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.main-tab:hover {
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+}
+
+.main-tab.is-active,
+.main-tab[aria-selected="true"] {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.24);
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+/* ---------- 심층 브리핑 뷰어 ---------- */
+.briefing-card {
+  padding: 18px;
+}
+
+.briefing-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-card);
+  margin-bottom: 14px;
+}
+
+.briefing-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.briefing-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.briefing-select {
+  min-width: 220px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.briefing-select:focus {
+  outline: 2px solid var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.briefing-open-btn {
+  text-decoration: none;
+}
+
+.briefing-meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.briefing-doc-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.briefing-status {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.briefing-empty {
+  padding: 36px 20px;
+  text-align: center;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.briefing-frame-wrap {
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-card);
+  background: #f1f5f9;
+}
+
+.briefing-iframe {
+  width: 100%;
+  min-height: 78vh;
+  border: 0;
+  display: block;
+  background: #f1f5f9;
+}
+
 /* ---------- 에러 배너 ---------- */
 .error-banner {
   background: var(--up-soft);
@@ -932,5 +1074,42 @@ body {
     grid-template-columns: 48px minmax(0, 1fr);
     gap: 10px;
     padding: 11px 12px;
+  }
+
+  .main-nav {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 14px;
+  }
+
+  .main-tab {
+    font-size: 0.86rem;
+    padding: 9px 10px;
+  }
+
+  .briefing-card {
+    padding: 14px 12px;
+  }
+
+  .briefing-controls {
+    width: 100%;
+  }
+
+  .briefing-select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .briefing-actions {
+    width: 100%;
+  }
+
+  .briefing-open-btn {
+    width: 100%;
+  }
+
+  .briefing-iframe {
+    min-height: 72vh;
   }
 }
