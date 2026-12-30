@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "일간 경제리포트",
-    "updated_at": "2026-12-30T07:31:34+09:00",
-    "updated_label": "2026년 12월 30일 (수) 오전 7:31 기준",
+    "updated_at": "2026-12-31T08:47:32+09:00",
+    "updated_label": "2026년 12월 31일 (목) 오전 8:47 기준",
     "source": "Yahoo Finance 공개 시세 · Google News 경제 RSS",
     "is_sample": false
   },
@@ -16,14 +16,10 @@
       "decimals": 2,
       "delta_suffix": "",
       "tooltip": "한국 유가증권시장(코스피)에 상장된 대표 기업들의 주가 흐름을 종합한 지수예요. 국내 증시 전반의 분위기를 한눈에 볼 수 있어요.",
-      "value": 5139.09,
-      "change": -107.34,
-      "change_pct": -2.05,
+      "value": 5238.44,
+      "change": 99.35,
+      "change_pct": 1.93,
       "history": [
-        {
-          "date": "12-07",
-          "value": 5223.94
-        },
         {
           "date": "12-08",
           "value": 5328.41
@@ -79,6 +75,10 @@
         {
           "date": "12-28",
           "value": 5139.09
+        },
+        {
+          "date": "12-29",
+          "value": 5238.44
         }
       ]
     },
@@ -91,14 +91,10 @@
       "decimals": 2,
       "delta_suffix": "",
       "tooltip": "애플·엔비디아·마이크로소프트 등 미국 주요 기술·성장 기업들이 모여 있는 주가지수예요. 국내 반도체·IT 주가에도 큰 영향을 줘요.",
-      "value": 24936.33,
-      "change": -154.3,
-      "change_pct": -0.61,
+      "value": 24729.82,
+      "change": -206.51,
+      "change_pct": -0.83,
       "history": [
-        {
-          "date": "12-08",
-          "value": 24026.11
-        },
         {
           "date": "12-09",
           "value": 24063.38
@@ -154,6 +150,10 @@
         {
           "date": "12-29",
           "value": 24936.33
+        },
+        {
+          "date": "12-30",
+          "value": 24729.82
         }
       ]
     },
@@ -166,14 +166,10 @@
       "decimals": 2,
       "delta_suffix": "원",
       "tooltip": "미국 1달러를 바꾸는 데 필요한 원화 금액이에요. 숫자가 오르면 원화 가치가 낮아진 것(환율 상승)으로, 해외여행·수입 물가에는 부담이 커져요.",
-      "value": 1331.7,
-      "change": -1.55,
-      "change_pct": -0.12,
+      "value": 1334.41,
+      "change": -2.73,
+      "change_pct": -0.2,
       "history": [
-        {
-          "date": "12-08",
-          "value": 1311.71
-        },
         {
           "date": "12-09",
           "value": 1317.26
@@ -228,7 +224,11 @@
         },
         {
           "date": "12-29",
-          "value": 1331.7
+          "value": 1337.14
+        },
+        {
+          "date": "12-30",
+          "value": 1334.41
         }
       ]
     },
@@ -242,13 +242,9 @@
       "delta_suffix": "%p",
       "tooltip": "전 세계 대출 금리와 자산 가격의 기준이 되는 대표적인 시장 금리예요. 이 금리가 빠르게 오르면 주식·부동산 시장에는 부담이 커지는 경향이 있어요.",
       "value": 5.06,
-      "change": 0.02,
-      "change_pct": 0.4,
+      "change": 0.0,
+      "change_pct": 0.0,
       "history": [
-        {
-          "date": "12-08",
-          "value": 5.0
-        },
         {
           "date": "12-09",
           "value": 4.94
@@ -304,31 +300,35 @@
         {
           "date": "12-29",
           "value": 5.06
+        },
+        {
+          "date": "12-30",
+          "value": 5.06
         }
       ]
     }
   ],
   "news": [
     {
-      "category": "경제일반",
-      "title": "국민성장펀드, 첨단전략산업에 34.7조 원 공급…연간 목표 초과",
-      "summary": "대한민국 정책브리핑 보도 주요 경제 이슈입니다. 제목을 눌러 원문 기사를 확인해 보세요.",
-      "source": "대한민국 정책브리핑",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE82cmJXbHR4ZmVocEtOUUIwY2lvWjhtNzh4LU1fR3NicjZGRjgwM0cxSEJyZlU5aU9pOEt1bmVzd2Zub0txLTI1Z2hKRUo4QzlfS3hHRnB2el9OVUVDck94VjZUX0x6UUk3YjBXMA?oc=5"
+      "category": "환율·금리",
+      "title": "소매판매 두 달째 감소...\"고물가·고금리, 소비심리 위축\"",
+      "summary": "YTN 보도 주요 경제 이슈입니다. 제목을 눌러 원문 기사를 확인해 보세요.",
+      "source": "YTN",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5yVEYxRjlnUHNZVndGcFcxVzBrdmdDdkZjM1kzTkIxbWRfOVdheFVGdlNfdmlDSGNlUDhNNDh5SzYtRzFjMlFTMW5xMUU4SDlOXzRieXVTNWZva09QSWc?oc=5"
     },
     {
       "category": "경제일반",
-      "title": "VR 고글 지고 AI 안경 뜬다… 시장 재편에 韓 XR 기업 줄줄이 적자",
-      "summary": "Chosunbiz 보도 주요 경제 이슈입니다. 제목을 눌러 원문 기사를 확인해 보세요.",
-      "source": "Chosunbiz",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQX3JVdFlzVFNBVlpqaHN3RG9mZ0ZpMEo4blZkWXFUUzRNalFFcUxnQkUycFE0dVRDOVVZRkUxMXhRaUNaV3B1Vlk0ZTFnckx4NGs3MTUycHRwVkhmaF8zajB5QVpOVTk0dF9tbG02TWkyc3pPaEJVLWxjTmU2cElZS1FB0gGWAUFVX3lxTE1uUzZ5NDc3aHB2Y2pPNFNEd3JDSlIzMWZiRVloYTlhb0dtb01ZeG1ucGtHc3I1SHdNOG16Rlp3bGd2VkJEZDFmT3Y0MEVxMS02OVlsejlSQnRPVUNZV0R5M242cGFDWWhjZkpOb3NyUmFyOENFamF5Tmh0MV9HZkZoZFdadHJXY3NXRmlOLUdtVFkxLTVPdw?oc=5"
+      "title": "수조 들인 구글 AI ‘설계도’... 해커가 탈취, 中·러로 가나",
+      "summary": "조선일보 보도 주요 경제 이슈입니다. 제목을 눌러 원문 기사를 확인해 보세요.",
+      "source": "조선일보",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNQ1ZzMm1rbkNpTWE2V0lGaUdvUmI4VDhoM2taZFBabmt6YXluWVowUWlOZzBwUE84QjJ3NVBROFF1SGstQnNKUGVzTGVxNDRyUjlZa1RDWDVDTzBzYnNSZFZDNlRpLUVFbk1BZnhLclgtTnF0WjNLR21VcW9LdjVzMGNnTQ?oc=5"
     },
     {
-      "category": "경제일반",
-      "title": "오뚜기도 해킹 피해…고객 개인정보 1,621건 유출",
-      "summary": "연합뉴스TV 보도 주요 경제 이슈입니다. 제목을 눌러 원문 기사를 확인해 보세요.",
-      "source": "연합뉴스TV",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1IOF9JdzJadmNrcko3Uk1uTHJHVHF3cUFPaUxDN25ZSjlUa3ZsNW1vd3FZMTB3OEhJX1NpTjhmakpLZkpiQUdMcWdUNDQ0SW83SVhFa3cyRUotbGh1UzU5MlU5RHVlREk?oc=5"
+      "category": "미국증시",
+      "title": "뉴욕증시 장 초반 보합권…FOMC 의사록 대기",
+      "summary": "경북매일 보도 주요 경제 이슈입니다. 제목을 눌러 원문 기사를 확인해 보세요.",
+      "source": "경북매일",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1xOFN0cVZwYzJsYU1vREdxQ3VLWmRkd0RPSmMtQmJJRGZiZDVMcF9oZGFXQ2w5Wk1vZXhkaHNKWmcwOUZabkZMbURweDk0VmxzTlNvS2l1d1U2Zw?oc=5"
     }
   ],
   "schedule": [
@@ -370,10 +370,10 @@
       "id": "kospi",
       "name": "코스피",
       "symbol": "^KS11",
-      "current": 5238.44,
-      "low_52w": 0.0,
+      "current": 5177.8,
+      "low_52w": 4216.68,
       "high_52w": 9385.59,
-      "position_pct": 55.8,
+      "position_pct": 18.6,
       "unit": "",
       "decimals": 2
     },
@@ -381,10 +381,10 @@
       "id": "kosdaq",
       "name": "코스닥",
       "symbol": "^KQ11",
-      "current": 761.8,
+      "current": 779.11,
       "low_52w": 0.0,
       "high_52w": 1229.42,
-      "position_pct": 62.0,
+      "position_pct": 63.4,
       "unit": "",
       "decimals": 2
     },
@@ -392,10 +392,10 @@
       "id": "nasdaq",
       "name": "나스닥",
       "symbol": "^IXIC",
-      "current": 24936.33,
+      "current": 24729.82,
       "low_52w": 20690.25,
       "high_52w": 27722.75,
-      "position_pct": 60.4,
+      "position_pct": 57.4,
       "unit": "",
       "decimals": 2
     },
@@ -403,10 +403,10 @@
       "id": "sp500",
       "name": "S&P 500",
       "symbol": "^GSPC",
-      "current": 7393.4,
+      "current": 7331.44,
       "low_52w": 6316.91,
       "high_52w": 7844.52,
-      "position_pct": 70.5,
+      "position_pct": 66.4,
       "unit": "",
       "decimals": 2
     },
@@ -414,10 +414,10 @@
       "id": "usdkrw",
       "name": "원/달러",
       "symbol": "KRW=X",
-      "current": 1331.64,
+      "current": 1334.41,
       "low_52w": 1308.56,
       "high_52w": 1587.7,
-      "position_pct": 8.3,
+      "position_pct": 9.3,
       "unit": "원",
       "decimals": 2
     },
@@ -425,10 +425,10 @@
       "id": "usdjpy",
       "name": "엔/달러",
       "symbol": "JPY=X",
-      "current": 162.65,
+      "current": 162.43,
       "low_52w": 152.28,
       "high_52w": 163.98,
-      "position_pct": 88.6,
+      "position_pct": 86.8,
       "unit": "엔",
       "decimals": 2
     },
@@ -439,7 +439,7 @@
       "current": 5.06,
       "low_52w": 3.96,
       "high_52w": 5.36,
-      "position_pct": 78.7,
+      "position_pct": 78.1,
       "unit": "%",
       "decimals": 2
     },
@@ -447,10 +447,10 @@
       "id": "wti",
       "name": "WTI 유가",
       "symbol": "CL=F",
-      "current": 78.75,
+      "current": 77.42,
       "low_52w": 55.76,
       "high_52w": 119.48,
-      "position_pct": 36.1,
+      "position_pct": 34.0,
       "unit": "$",
       "decimals": 2
     },
@@ -458,10 +458,10 @@
       "id": "gold",
       "name": "금 선물",
       "symbol": "GC=F",
-      "current": 3556.2,
+      "current": 3534.5,
       "low_52w": 3425.2,
       "high_52w": 5586.2,
-      "position_pct": 6.1,
+      "position_pct": 5.1,
       "unit": "$",
       "decimals": 2
     },
@@ -469,10 +469,10 @@
       "id": "btc",
       "name": "비트코인",
       "symbol": "BTC-USD",
-      "current": 48092,
+      "current": 49946,
       "low_52w": 40864,
       "high_52w": 97861,
-      "position_pct": 12.7,
+      "position_pct": 15.9,
       "unit": "$",
       "decimals": 0
     }
