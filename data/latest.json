@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "일간 경제리포트",
-    "updated_at": "2027-01-01T07:34:56+09:00",
-    "updated_label": "2027년 1월 1일 (금) 오전 7:34 기준",
+    "updated_at": "2027-01-02T07:31:57+09:00",
+    "updated_label": "2027년 1월 2일 (토) 오전 7:31 기준",
     "source": "Yahoo Finance 공개 시세 · Google News 경제 RSS",
     "is_sample": false
   },
@@ -166,14 +166,10 @@
       "decimals": 2,
       "delta_suffix": "원",
       "tooltip": "미국 1달러를 바꾸는 데 필요한 원화 금액이에요. 숫자가 오르면 원화 가치가 낮아진 것(환율 상승)으로, 해외여행·수입 물가에는 부담이 커져요.",
-      "value": 1330.3,
-      "change": -0.25,
-      "change_pct": -0.02,
+      "value": 1326.8,
+      "change": -6.81,
+      "change_pct": -0.51,
       "history": [
-        {
-          "date": "12-10",
-          "value": 1317.1
-        },
         {
           "date": "12-11",
           "value": 1325.91
@@ -228,7 +224,11 @@
         },
         {
           "date": "12-31",
-          "value": 1330.3
+          "value": 1333.61
+        },
+        {
+          "date": "01-01",
+          "value": 1326.8
         }
       ]
     },
@@ -311,58 +311,42 @@
   "news": [
     {
       "category": "경제일반",
-      "title": "석유 최고가격제, 새해 첫날 휘발유부터 풀린다…경유·등유는 연장",
-      "summary": "한겨레 보도 주요 경제 이슈입니다. 제목을 눌러 원문 기사를 확인해 보세요.",
-      "source": "한겨레",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFByeGRfejZyUG5USlViemdLYmRVQzQ0cXI1ZjZqdG1vbThjcUtrYWpoR3JjTTQwM0lNaHJ2ZXZ6VE1yZVNRUEdGbnBhdnFPMWlmMEhYNjY3VUF2bUVuc0JnQWsxZjE1M19yRy1QWVVoOVI1QQ?oc=5"
-    },
-    {
-      "category": "경제일반",
-      "title": "초지능 AI, ‘공장 일꾼’ 휴머노이드… 새해 AI는 세상을 어떻게 바꿀까",
-      "summary": "조선일보 보도 주요 경제 이슈입니다. 제목을 눌러 원문 기사를 확인해 보세요.",
-      "source": "조선일보",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQT3B5XzlwU1UzaFJ3cWFjdFRaMFlueVlnam95anhFT0JMR0x5NDdYZm5KRnlYWm9rOTdlcWlQaXcyUWYxTldBZktGdUg4bzVHeWpBeEhOYzdLdWlDdGlsQ3lnS3VKOG1hU0REVEhYUTdiR2tYSnE2YkIwTTV2VWhOTC1NVQ?oc=5"
-    },
-    {
-      "category": "경제일반",
-      "title": "AI 거품·국가부채·패권 전쟁…세계경제 흔들 '회색 코뿔소' 온다",
+      "title": "반도체 수출 3배 뛰더니…한국, 사상 첫 '세계 4위' 눈앞",
       "summary": "한국경제 보도 주요 경제 이슈입니다. 제목을 눌러 원문 기사를 확인해 보세요.",
       "source": "한국경제",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE93MENWOUZjQXhVbU9oWDA0aDluc3pEUk1pM1BWQnRnb1Nyclh1cUxYRlFjRVU5UXBsVGVfQi12X19sMlNhM1FUR1hONVBTSlpUbDZFTTlpMEtuQQ?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE00dzVab2ZrbWNEdUdyY3BkV3ZUX1owYmppZjBXZ3VIcl9zVUpISmJwQmRsOEdoY0xlZWFWSFUySWRqSDVjVlREdnVMNXI3bkZRcWRKZWl1R2x6QQ?oc=5"
+    },
+    {
+      "category": "경제일반",
+      "title": "테슬라, 보조금 전액 지급 대상 아닌 차종만 최대 170만원 인상",
+      "summary": "Chosunbiz 보도 주요 경제 이슈입니다. 제목을 눌러 원문 기사를 확인해 보세요.",
+      "source": "Chosunbiz",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5xNzlhV0lMRWl5ZERlMjJNUGR3VjNkSkdXajZHTi1fRmFINTg1bjZBSEwwUEdsZ3ltR3ZCU2xmVHJ4bEJQdXlLamJ6dGJTbVVwZ09WcW5nNVE3Rm5HMmhjV1c0bzRnTjJ6WnJ0NXZEZjdQSjVmWFZaejZfYktkYTTSAZMBQVVfeXFMTm0yb0lBZFV1SjRYdmZ3Q0Z4dUgycVhPT3BkZWc1MW9XdER3dTNveU5jUklNaFJTVENwY3V0QXl3bW9SNVYxc1pQOFE1enBFcHh6NXNjU0lIOWhnTDNiLTJGYkF2N3V3bHNOTkRkWjNMSWdiTGU5VUN3VFdZUDlxQjNiRWJ2TXNjZWJzWnVNRWx6R0tn?oc=5"
+    },
+    {
+      "category": "경제일반",
+      "title": "김밥 한 줄 4000원 육박, 칼국수도 1만원 돌파…외식 물가 '비상'",
+      "summary": "머니투데이 보도 주요 경제 이슈입니다. 제목을 눌러 원문 기사를 확인해 보세요.",
+      "source": "머니투데이",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBhMEFUbVVMZm9uUFBoS01KMHp5NFp6Z2xBTGNXUTFobkFGMjAxdHpaSHo4a1hDZkw3Y2toRjBmTms1c21UbmRrWUwzRC1HeGp0UVZHaXdhMmVfZzZKaHltbDZkdHMtaXJqYWJR?oc=5"
     }
   ],
   "schedule": [
     {
-      "time": "09:00",
+      "time": "주말",
       "country": "KR",
       "country_label": "한국",
-      "title": "국내 증시(코스피·코스닥) 정규장 개장",
-      "importance": "중요",
-      "note": "간밤 미국 증시·환율 흐름 반영 여부 주목"
-    },
-    {
-      "time": "15:30",
-      "country": "KR",
-      "country_label": "한국",
-      "title": "국내 증시 마감 및 외국인 수급 집계",
+      "title": "국내 주식·외환 시장 휴장",
       "importance": "보통",
-      "note": "외국인·기관 순매수 방향 확인"
+      "note": "다음 주 월요일 오전 9시 정규장 개장 예정"
     },
     {
-      "time": "22:30",
+      "time": "주말",
       "country": "US",
       "country_label": "미국",
-      "title": "미국 주요 경제지표 발표 시간대",
-      "importance": "중요",
-      "note": "물가·고용 지표 발표 시 미 국채 금리 및 달러 변동"
-    },
-    {
-      "time": "23:30",
-      "country": "US",
-      "country_label": "미국",
-      "title": "미국 증시(나스닥·S&P500) 정규장 개장",
-      "importance": "중요",
-      "note": "서머타임 적용 기간에는 오후 10:30 개장"
+      "title": "미국 증시·채권 시장 휴장",
+      "importance": "보통",
+      "note": "주간 핵심 경제 뉴스와 다음 주 발표 일정 점검"
     }
   ],
   "gauges_52w": [
@@ -414,10 +398,10 @@
       "id": "usdkrw",
       "name": "원/달러",
       "symbol": "KRW=X",
-      "current": 1330.3,
+      "current": 1326.8,
       "low_52w": 1308.56,
       "high_52w": 1587.7,
-      "position_pct": 7.8,
+      "position_pct": 6.5,
       "unit": "원",
       "decimals": 2
     },
@@ -425,10 +409,10 @@
       "id": "usdjpy",
       "name": "엔/달러",
       "symbol": "JPY=X",
-      "current": 162.75,
+      "current": 162.55,
       "low_52w": 152.28,
       "high_52w": 163.98,
-      "position_pct": 89.5,
+      "position_pct": 87.8,
       "unit": "엔",
       "decimals": 2
     },
@@ -437,9 +421,9 @@
       "name": "미국 10년 금리",
       "symbol": "^TNX",
       "current": 5.2,
-      "low_52w": 3.96,
+      "low_52w": 0.0,
       "high_52w": 5.36,
-      "position_pct": 88.4,
+      "position_pct": 96.9,
       "unit": "%",
       "decimals": 2
     },
@@ -469,10 +453,10 @@
       "id": "btc",
       "name": "비트코인",
       "symbol": "BTC-USD",
-      "current": 49505,
+      "current": 47701,
       "low_52w": 40864,
       "high_52w": 97861,
-      "position_pct": 15.2,
+      "position_pct": 12.0,
       "unit": "$",
       "decimals": 0
     }
